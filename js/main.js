@@ -666,8 +666,17 @@
     syncBtn();
     btn.addEventListener('click', () => { paused = !paused; syncBtn(); });
     root.appendChild(btn);
-    root.addEventListener('mouseenter', () => { hoverPause = true; });
-    root.addEventListener('mouseleave', () => { hoverPause = false; });
+    // Hover-pause is for a real mouse only. On phones a tap fires an emulated "mouseenter"
+    // with no "mouseleave" afterwards, which used to freeze the logos for good.
+    root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hoverPause = true; });
+    root.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hoverPause = false; });
+    // touch: holding a finger on the logos pauses them (like hovering on desktop);
+    // lifting the finger, moving it or scrolling lets them run again
+    root.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') hoverPause = true; });
+    const resume = (e) => { if (!e || e.pointerType !== 'mouse') hoverPause = false; };
+    ['pointerup', 'pointercancel'].forEach((t) => window.addEventListener(t, resume, { passive: true }));
+    window.addEventListener('touchmove', () => resume(), { passive: true });
+    window.addEventListener('scroll', () => { if (!finePointer) resume(); }, { passive: true });
     // steady, endless loop — scrolling never speeds it up or reverses it
     let x = 0;
     gsap.ticker.add((time, dt) => {

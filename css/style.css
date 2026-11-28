@@ -238,8 +238,11 @@ main, .site-footer { position: relative; z-index: 1; }
   place-items: center;
   z-index: 2;
 }
-.loader__counter svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-.loader__counter circle { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.loader__counter svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+/* Stroke in the SVG's own units (no vector-effect: with non-scaling-stroke some mobile
+   browsers measure the dash in screen pixels, so the ring filled up long before 100 %).
+   viewBox is 156 wide: 2.4 units ≈ 2px on the ~130px desktop ring. */
+.loader__counter circle { fill: none; stroke-width: 2.4; }
 .loader__counter .track { stroke: #1d1d1d; }
 .loader__counter .progress { stroke: #fff; stroke-linecap: round; }
 .loader__pct {
@@ -757,21 +760,19 @@ a:hover > .roll .roll__inner,
 /* ==========================================================================
    Career (home)
    ========================================================================== */
-.career { padding-top: calc(var(--u) * 135); padding-bottom: calc(var(--u) * 150); }
+/* small bottom padding: the resume card follows right under the career list */
+.career { padding-top: calc(var(--u) * 135); padding-bottom: max(24px, calc(var(--u) * 36)); }
 
 /* ==========================================================================
-   Resume (after Career)
+   Resume (right under Career) + "Hire me" box (right above the footer box)
    ========================================================================== */
-.resume { padding-bottom: calc(var(--u) * 220); }
+.resume { padding-bottom: calc(var(--u) * 150); }
 
-/* two separate cards on one row: the resume file (left, wider) and "Hire me" (right) */
-.resume-row {
+.resume,
+.hire-card {
   --card-bg: color-mix(in srgb, var(--fg) 4%, var(--bg));
   --card-pad: max(14px, calc(var(--u) * 18));
   --action-h: 40px;
-  display: flex;
-  align-items: stretch;
-  gap: max(12px, calc(var(--u) * 16));
 }
 .resume-strip,
 .hire-card {
@@ -779,12 +780,19 @@ a:hover > .roll .roll__inner,
   align-items: center;
   gap: max(14px, calc(var(--u) * 18));
   padding: var(--card-pad) var(--card-pad) var(--card-pad) calc(var(--card-pad) + 4px);
+}
+/* resume: soft rounded card */
+.resume-strip {
   border: 1px solid var(--line-soft);
   border-radius: max(16px, calc(var(--u) * 20));
   background: var(--card-bg);
 }
-.resume-strip { flex: 1 1 auto; min-width: 0; }
-.hire-card { flex: none; }
+/* hire me: sharp corners and the same hairline as the footer box, a small gap above it */
+.hire-card {
+  border: 0.95px solid var(--line);
+  border-radius: 0;
+  margin-bottom: max(10px, calc(var(--u) * 16));
+}
 .resume-strip__file {
   position: relative;
   flex: none;
@@ -825,17 +833,6 @@ a:hover > .roll .roll__inner,
   font-size: max(13px, calc(var(--u) * 14));
   color: var(--muted-2);
   letter-spacing: -0.01em;
-}
-/* "Available" gets a small green status dot */
-.hire-card__title::before {
-  content: "";
-  display: inline-block;
-  width: 8px; height: 8px;
-  margin-right: 8px;
-  vertical-align: 0.12em;
-  border-radius: 50%;
-  background: #3ecf6e;
-  box-shadow: 0 0 0 3px color-mix(in srgb, #3ecf6e 22%, transparent);
 }
 .resume-strip__btn {
   flex: none;
@@ -1317,15 +1314,15 @@ a:hover > .roll .roll__inner,
   .wc-hybrid { --h: calc(var(--u) * 256.4); order: 6; }
 
   /* career */
-  .career { padding-top: calc(var(--u) * 50); padding-bottom: calc(var(--u) * 48); }
-  .resume { padding-bottom: calc(var(--u) * 80); }
-  /* the two cards stack; each keeps its button on the right */
-  .resume-row { flex-direction: column; gap: 10px; --action-h: 34px; --card-pad: 14px; }
-  .resume-strip, .hire-card { gap: 12px; border-radius: 16px; }
+  .career { padding-top: calc(var(--u) * 50); padding-bottom: 16px; }
+  .resume { padding-bottom: calc(var(--u) * 72); }
+  .resume, .hire-card { --action-h: 34px; --card-pad: 14px; }
+  .resume-strip, .hire-card { gap: 12px; }
+  .resume-strip { border-radius: 16px; }
+  .hire-card { margin-bottom: 10px; }
   .resume-strip__file { width: 28px; height: 34px; font-size: 7px; padding-bottom: 4px; border-radius: 4px 9px 4px 4px; }
   .resume-strip__title, .hire-card__title { font-size: 15px; }
   .resume-strip__meta, .hire-card__meta { font-size: 11px; margin-top: 2px; white-space: nowrap; }
-  .hire-card__title::before { width: 6px; height: 6px; margin-right: 6px; }
   .resume-strip__btn { padding: 0 14px; font-size: 13px; gap: 6px; }
   .resume-strip__btn svg { width: 14px; height: 14px; }
   .career__title { font-size: calc(var(--u) * 21); margin-bottom: calc(var(--u) * 18); }
@@ -1357,6 +1354,7 @@ a:hover > .roll .roll__inner,
     width: 60px; height: 60px; min-width: 0; min-height: 0;
   }
   .loader__pct { font-size: 15px; line-height: 1; }
+  .loader__counter circle { stroke-width: 4.4; }   /* ≈1.7px on the 60px ring */
   .loader__caption {
     left: 24px; right: 100px;
     bottom: calc(43px + env(safe-area-inset-bottom));   /* centred on the 60px counter */
