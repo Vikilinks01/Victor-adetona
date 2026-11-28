@@ -77,7 +77,7 @@
     void main() {
       vec2 c = gl_PointCoord - 0.5;
       float r = length(c);
-      float edge = smoothstep(0.5, 0.38, r);
+      float edge = smoothstep(0.5, 0.44, r);   // crisp 2px dots (a soft edge washed them out)
       vec3 col = mix(uBase, uHot, vBright);
       gl_FragColor = vec4(col, edge * vAlpha * uOpacity);
       if (gl_FragColor.a < 0.01) discard;
@@ -206,8 +206,8 @@
       u.uPR.value = pr;
       u.uSpacingY.value = sy;
       u.uSpan.value = rows * sy;
-      // point sprite is drawn ~12% smaller than its box (soft edge), so 2.3 ⇒ a 2px dot
-      u.uSize.value = 2.3;
+      // 2px dots (sprite box 2.15px with a crisp edge)
+      u.uSize.value = 2.15;
       u.uRadius.value = Math.max(110, 190 * unit);
       if (this.revealOriginSet !== true) u.uRevealOrigin.value.set(w / 2, h / 2);
     }
