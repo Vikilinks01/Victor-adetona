@@ -162,7 +162,8 @@
           a.removeAttribute('href');
           a.removeAttribute('download');
           const label = $('[data-resume-label]', a);
-          if (label) label.textContent = 'Resume coming soon';
+          if (label) label.textContent = 'Coming soon';
+          a.setAttribute('aria-label', 'Resume coming soon');
         }).catch(() => {});
       });
     },

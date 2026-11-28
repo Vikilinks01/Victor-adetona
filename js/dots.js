@@ -174,9 +174,10 @@
       this.renderer.setPixelRatio(pr);
       this.renderer.setSize(w, h, false);
 
-      // Figma: 92 × 92 dots over 1752 × 1676 ⇒ 19.04 × 18.22 px at 1728 wide
+      // Grid size matched to thecreativemena.com: 2px dots on a fixed 26px square lattice
+      // (same on every screen size). The animation (cursor push, ripple, parallax) is unchanged.
       const unit = w < 768 ? Math.max(0.42, w / 402 * 0.48) : Math.min(w, 1728) / 1728;
-      const sx = Math.max(9, 19.04 * unit), sy = Math.max(8.6, 18.22 * unit);
+      const sx = 26, sy = 26;
       const cols = Math.ceil(w / sx) + 2, rows = Math.ceil(h / sy) + 5;
       const count = cols * rows;
       const grid = new Float32Array(count * 2), seed = new Float32Array(count), pos = new Float32Array(count * 3);
@@ -205,7 +206,8 @@
       u.uPR.value = pr;
       u.uSpacingY.value = sy;
       u.uSpan.value = rows * sy;
-      u.uSize.value = Math.max(2.4, 5.6 * unit);
+      // point sprite is drawn ~12% smaller than its box (soft edge), so 2.3 ⇒ a 2px dot
+      u.uSize.value = 2.3;
       u.uRadius.value = Math.max(110, 190 * unit);
       if (this.revealOriginSet !== true) u.uRevealOrigin.value.set(w / 2, h / 2);
     }

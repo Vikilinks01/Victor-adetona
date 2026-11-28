@@ -755,74 +755,77 @@ a:hover > .roll .roll__inner,
 /* ==========================================================================
    Resume (after Career)
    ========================================================================== */
-.resume { padding-bottom: calc(var(--u) * 240); }
-.resume__title { margin-bottom: calc(var(--u) * 41); }
+.resume { padding-bottom: calc(var(--u) * 220); }
 
-/* one bold, full-width download card */
-.resume-card {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: 1fr auto auto;
+/* a compact "attached file" strip — about the height of one career row */
+.resume-strip {
+  display: flex;
   align-items: center;
-  column-gap: calc(var(--u) * 40);
-  padding: max(20px, calc(var(--u) * 40)) max(20px, calc(var(--u) * 40)) max(20px, calc(var(--u) * 40)) max(22px, calc(var(--u) * 52));
+  gap: max(14px, calc(var(--u) * 22));
+  padding: max(16px, calc(var(--u) * 24)) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.resume-strip__file {
+  position: relative;
+  flex: none;
+  width: max(38px, calc(var(--u) * 48));
+  height: max(46px, calc(var(--u) * 58));
   border: 1px solid var(--line);
-  border-radius: max(18px, calc(var(--u) * 28));
-  color: var(--fg);
-  transition: color .5s var(--ease-out), border-color .5s var(--ease-out);
-}
-.resume-card__fill {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--fg);
-  transform: scaleY(0);
-  transform-origin: 50% 100%;
-  transition: transform .7s var(--ease-out);
-}
-.resume-card__label {
-  font-size: max(22px, calc(var(--u) * 56));
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-  font-weight: 500;
-  transition: transform .7s var(--ease-out);
-}
-.resume-card__meta {
-  font-size: max(12px, calc(var(--u) * 15));
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted-2);
-  transition: color .5s var(--ease-out);
-}
-.resume-card__icon {
+  border-radius: 6px 14px 6px 6px;
   display: grid;
-  place-items: center;
-  width: max(52px, calc(var(--u) * 88));
-  height: max(52px, calc(var(--u) * 88));
-  border-radius: 50%;
+  place-items: end center;
+  padding-bottom: 7px;
+  font-size: max(9px, calc(var(--u) * 11));
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--muted-2);
+}
+.resume-strip__file::before {          /* folded corner */
+  content: "";
+  position: absolute;
+  top: -1px; right: -1px;
+  width: 30%; height: 24%;
+  border-left: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0 12px 0 4px;
+  background: var(--bg);
+}
+.resume-strip__text { flex: 1; min-width: 0; }
+.resume-strip__title {
+  font-size: max(18px, calc(var(--u) * 28));
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+.resume-strip__meta {
+  margin-top: 4px;
+  font-size: max(13px, calc(var(--u) * 16));
+  color: var(--muted-2);
+  letter-spacing: -0.01em;
+}
+.resume-strip__btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: max(44px, calc(var(--u) * 52));
+  padding: 0 max(18px, calc(var(--u) * 22));
+  border-radius: 999px;
   background: var(--fg);
   color: var(--bg);
-  transition: background-color .5s var(--ease-out), color .5s var(--ease-out), transform .7s var(--ease-out);
+  font-size: max(14px, calc(var(--u) * 17));
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out);
 }
-.resume-card__icon svg { width: 40%; height: 40%; }
-.resume-card__icon .arrow { transition: transform .5s var(--ease-out); }
-
-.resume-card:hover,
-.resume-card:focus-visible { color: var(--bg); border-color: var(--fg); }
-.resume-card:hover .resume-card__fill,
-.resume-card:focus-visible .resume-card__fill { transform: scaleY(1); }
-.resume-card:hover .resume-card__label,
-.resume-card:focus-visible .resume-card__label { transform: translateX(calc(var(--u) * 14)); }
-.resume-card:hover .resume-card__meta,
-.resume-card:focus-visible .resume-card__meta { color: var(--bg); }
-.resume-card:hover .resume-card__icon,
-.resume-card:focus-visible .resume-card__icon { background: var(--bg); color: var(--fg); transform: rotate(-8deg) scale(1.04); }
-.resume-card:hover .resume-card__icon .arrow { animation: resume-bob .8s var(--ease-out) infinite alternate; }
+.resume-strip__btn svg { width: 18px; height: 18px; }
+.resume-strip__btn .arrow { transition: transform .5s var(--ease-out); }
+.resume-strip__btn:hover,
+.resume-strip__btn:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
+.resume-strip__btn:hover .arrow { animation: resume-bob .8s var(--ease-out) infinite alternate; }
 @keyframes resume-bob { from { transform: translateY(-2px); } to { transform: translateY(3px); } }
-.resume-card[aria-disabled="true"] { opacity: .5; cursor: not-allowed; pointer-events: none; }
+.resume-strip__btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; pointer-events: none; }
 .career__title { margin-bottom: calc(var(--u) * 41); }
 .career__list { list-style: none; margin: 0; padding: 0; }
 .career__item { position: relative; padding: calc(var(--u) * 39) 0; }
@@ -1273,16 +1276,12 @@ a:hover > .roll .roll__inner,
   /* career */
   .career { padding-top: calc(var(--u) * 50); padding-bottom: calc(var(--u) * 48); }
   .resume { padding-bottom: calc(var(--u) * 80); }
-  .resume__title { font-size: calc(var(--u) * 21); margin-bottom: calc(var(--u) * 18); }
-  .resume-card {
-    grid-template-columns: 1fr auto;
-    grid-template-areas: "label icon" "meta icon";
-    row-gap: 6px;
-    padding: 18px 16px 18px 20px;
-  }
-  .resume-card__label { grid-area: label; font-size: 20px; }
-  .resume-card__meta { grid-area: meta; font-size: 11px; }
-  .resume-card__icon { grid-area: icon; width: 48px; height: 48px; }
+  .resume-strip { gap: 10px; padding: 12px 0; }
+  .resume-strip__file { width: 28px; height: 34px; font-size: 7px; padding-bottom: 4px; border-radius: 4px 9px 4px 4px; }
+  .resume-strip__title { font-size: 15px; }
+  .resume-strip__meta { font-size: 11px; margin-top: 2px; white-space: nowrap; }
+  .resume-strip__btn { height: 34px; padding: 0 14px; font-size: 13px; gap: 6px; }
+  .resume-strip__btn svg { width: 14px; height: 14px; }
   .career__title { font-size: calc(var(--u) * 21); margin-bottom: calc(var(--u) * 18); }
   .career__item { padding: calc(var(--u) * 9) 0; }
   .career__row { font-size: calc(var(--u) * 11); gap: calc(var(--u) * 3.5); }
