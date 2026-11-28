@@ -82,6 +82,7 @@
     gsap.set(frames, { opacity: 1, clipPath: 'inset(100% 0% 0% 0%)' });
     gsap.set(frames[0], { clipPath: 'inset(0% 0% 0% 0%)', zIndex: z });
     const next = () => {
+      sfx('laser');
       if (busy) return;
       busy = true;
       idx = (idx + 1) % frames.length;
@@ -94,6 +95,37 @@
     };
     portrait.addEventListener('click', next);
     portrait.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
+  }
+
+  /* ---------- Sounds + playful hero bits ----------
+     portrait click → laser (in setupPortraitSwitch), tube picture click → blaster shot,
+     blue shape → bloop on hover / pop on click, pink shape → boing on hover / twinkle on click.
+     Hovering or tapping a shape gives it a quick zoom that springs back while it keeps floating. */
+  function sfx(name) { if (window.SFX) window.SFX.play(name); }
+  function setupHeroFun() {
+    const img = $('img', tubeCard);
+    tubeCard.addEventListener('click', () => {
+      sfx('blaster');
+      if (APP.reduceMotion || !img) return;
+      gsap.fromTo(img, { scale: 1.14 }, { scale: 1, duration: 0.7, ease: 'expo.out', overwrite: 'auto' });
+    });
+    const zoom = (el, s) => {
+      if (APP.reduceMotion) return;
+      if (el._zoom) el._zoom.kill();
+      // scale only — the floating motion (yPercent / rotation) keeps running underneath
+      el._zoom = gsap.timeline()
+        .to(el, { scale: s, duration: 0.28, ease: 'back.out(3)' })
+        .to(el, { scale: 1, duration: 1, ease: 'elastic.out(1, 0.4)' });
+    };
+    [[blue, 'bloop', 'pop'], [pink, 'boing', 'twinkle']].forEach(([el, hoverSound, clickSound]) => {
+      if (!el) return;
+      el.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse') return;   // touch: the tap below handles it
+        sfx(hoverSound);
+        zoom(el, 1.18);
+      });
+      el.addEventListener('click', () => { sfx(clickSound); zoom(el, 1.3); });
+    });
   }
 
   /* ---------- Picture hover (only when the cursor is directly on a picture) ----------
@@ -164,10 +196,18 @@
   const settle = (p, ms) => Promise.race([Promise.resolve(p).catch(() => {}), new Promise((r) => setTimeout(r, ms))]);
   const decoded = (img) => (img.decode ? img.decode() : Promise.resolve()).catch(() => {});
 
+  // keep the page pinned at the very top while the loader runs (no wheel / touch scroll,
+  // no restored scroll position), so the picture always lands on the hero card
+  const toTop = () => {
+    if (APP.lenis) APP.lenis.scrollTo(0, { immediate: true, force: true });
+    window.scrollTo(0, 0);
+  };
   function runLoader() {
     document.body.classList.add('is-loading');
+    document.documentElement.classList.add('is-locked');
     APP.stopScroll();
-    window.scrollTo(0, 0);
+    toTop();
+    requestAnimationFrame(toTop);
     const card = $('.loader__card', loader);
     const frames = $$('.pframe', loader);
     const pct = $('.loader__pct', loader);
@@ -232,11 +272,13 @@
     return new Promise((resolve) => {
       // the page underneath is laid out and painted now, while only small things move;
       // every hero piece is still in its hidden starting state
+      toTop();
       document.body.classList.remove('is-loading');
       gsap.set(frames[0], { zIndex: z + 1 });
       const tl = gsap.timeline({
         onComplete: () => {
           gsap.set(portrait, { autoAlpha: 1 });
+          document.documentElement.classList.remove('is-locked');
           loader.remove();
           store.set('va-loader-seen', '1');
           resolve();
@@ -250,6 +292,7 @@
         // glide into the hero card. Same aspect ratio, so a transform (move + scale) is
         // enough — no width/height/left/top animation, which is what made it judder.
         .add(() => {
+          toTop();
           const r = portrait.getBoundingClientRect();
           const c = card.getBoundingClientRect();
           gsap.to(card, {
@@ -268,17 +311,20 @@
   APP.init({
     customEntrance(done) {
       setHeroInitial();
+      // Scroll reveals (works, career, …) are switched on only once the hero intro has
+      // mostly played, so nothing below the hero (e.g. Riskoff on phones) comes in first.
       if (showLoader) {
-        runLoader().then(() => { APP.startScroll(); done(); });
+        runLoader().then(() => { APP.startScroll(); gsap.delayedCall(0.9, done); });
       } else {
         if (loader) loader.remove();
         document.body.classList.remove('is-loading');
         fieldReady.then(() => { if (field) gsap.fromTo(field, { reveal: 0 }, { reveal: 1, duration: 2, ease: 'power2.out' }); });
-        APP.curtainIn().then(() => { playHeroIntro(false); done(); });
+        APP.curtainIn().then(() => { playHeroIntro(false); gsap.delayedCall(1.4, done); });
       }
     },
     onEnter() {
       setupPortraitSwitch();
+      setupHeroFun();
       setupPointer();
       setupHeroScroll();
       setupFieldSections();

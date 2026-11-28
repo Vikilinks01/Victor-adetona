@@ -400,6 +400,12 @@
         return { el, split };
       });
       gsap.set('[data-reveal]', { autoAlpha: 0, y: 40 });
+      // work cards start hidden too (clipped image, hidden title). Otherwise the first
+      // card — Riskoff on phones — shows fully before the page has made its entrance.
+      $$('[data-work-card]').forEach((card) => {
+        gsap.set($('.work-card__media', card), { clipPath: 'inset(100% 0% 0% 0%)' });
+        gsap.set($('.work-card__title', card), { autoAlpha: 0, y: 30 });
+      });
     },
 
     buildReveals() {

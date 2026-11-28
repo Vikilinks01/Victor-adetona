@@ -27,7 +27,7 @@
   --dot-base: #2a2a2a;   /* ≈ 16% white on black — clearly visible, still quiet */
   --dot-hot: #a8a8a8;
   --dot-alpha: 1;
-  --email: #5c5c5c;   /* footer email: darker grey, white on hover (large text, ≥ 3:1) */
+  --email: #4a4a4a;   /* footer email: dark grey (asked for darker), white on hover */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --gutter: calc(var(--u) * 81);
@@ -187,6 +187,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .is-loading .site-nav,
 .is-loading .site-footer { visibility: hidden; }
 .no-js .loader { display: none; }
+html.is-locked, html.is-locked body { overflow: hidden; overscroll-behavior: none; }
 .no-js.is-loading main, .no-js .is-loading main { visibility: visible; }
 .loader.is-done { pointer-events: none; }
 .loader__card {
@@ -477,7 +478,8 @@ a:hover > .roll .roll__inner,
   background: #222;
 }
 .hero__card img { position: absolute; object-fit: cover; pointer-events: none; }
-.hero__card--tube { left: calc(var(--hu) * 856); top: calc(var(--hu) * 53.5); }
+.hero__card--tube { left: calc(var(--hu) * 856); top: calc(var(--hu) * 53.5); cursor: pointer; }
+.hero__blob-blue, .hero__blob-pink { cursor: pointer; }
 .hero__card--tube img { left: -3.397%; top: -16.418%; width: 130.778%; height: 148.727%; }
 .hero__card--portrait { left: calc(var(--hu) * 71); top: calc(var(--hu) * 234); cursor: pointer; }
 .hero__card--portrait .pframe img { position: absolute; }
@@ -866,6 +868,112 @@ a:hover > .roll .roll__inner,
 .resume-strip__btn:hover .arrow { animation: resume-bob .8s var(--ease-out) infinite alternate; }
 @keyframes resume-bob { from { transform: translateY(-2px); } to { transform: translateY(3px); } }
 .resume-strip__btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; pointer-events: none; }
+/* ==========================================================================
+   Testimonials (between the resume card and the "Hire me" box)
+   ========================================================================== */
+.testi { padding-bottom: calc(var(--u) * 170); }
+.testi__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: calc(var(--u) * 56);
+}
+.testi__nav { display: flex; align-items: center; gap: 10px; }
+.testi__count {
+  display: inline-flex;
+  align-items: baseline;
+  margin-right: 10px;
+  font-size: max(14px, calc(var(--u) * 18));
+  letter-spacing: -0.01em;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;            /* the number rolls inside this */
+}
+.testi__count-now { display: inline-block; color: var(--fg); }
+.testi__count-sep { margin: 0 6px; }
+.testi__arrow {
+  display: grid;
+  place-items: center;
+  width: max(44px, calc(var(--u) * 52));
+  height: max(44px, calc(var(--u) * 52));
+  border: 0.95px solid var(--line);
+  border-radius: 50%;
+  color: var(--fg);
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease, transform .5s var(--ease-out);
+}
+.testi__arrow svg { width: 20px; height: 20px; transition: transform .5s var(--ease-out); }
+.testi__arrow:hover,
+.testi__arrow:focus-visible { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.testi__arrow[data-testi-prev]:hover svg { transform: translateX(-3px); }
+.testi__arrow[data-testi-next]:hover svg { transform: translateX(3px); }
+.testi__arrow:active { transform: scale(0.92); }
+
+/* quotes stack in one grid cell, so the height never jumps between them */
+.testi__stage { display: grid; touch-action: pan-y; }
+.testi__slide { grid-area: 1 / 1; margin: 0; }
+.testi__slide:not(.is-active) { visibility: hidden; }
+.testi__quote {
+  margin: 0;
+  max-width: 22em;
+  font-size: max(24px, calc(var(--u) * 56));
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  color: var(--fg);
+  text-indent: -0.42em;        /* hang the opening quote mark */
+}
+.testi__quote::before { content: "“"; color: var(--muted-2); }
+.testi__quote::after { content: "”"; color: var(--muted-2); }
+.testi__quote * { text-indent: 0; }   /* word masks are inline-blocks: don't inherit the hang */
+.testi__w { will-change: transform; }
+
+/* the four people: tabs on one hairline, the active one fills its line */
+.testi__people {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(var(--u) * 24);
+  margin-top: calc(var(--u) * 80);
+}
+.testi__person {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: calc(var(--u) * 26) 0 4px;
+  min-width: 0;
+  text-align: left;
+  color: var(--muted-2);
+  transition: color .45s ease;
+}
+.testi__bar { position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--line-soft); overflow: hidden; }
+.testi__bar i { position: absolute; inset: 0; background: var(--fg); transform: scaleX(0); transform-origin: left center; }
+.testi__avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: max(40px, calc(var(--u) * 48));
+  height: max(40px, calc(var(--u) * 48));
+  border-radius: 50%;
+  border: 0.95px solid var(--line);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+  transition: background-color .45s ease, color .45s ease, border-color .45s ease, transform .6s var(--ease-out);
+}
+.testi__avatar img { width: 100%; height: 100%; object-fit: cover; }
+.testi__who { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.testi__name { font-size: max(15px, calc(var(--u) * 19)); font-weight: 500; letter-spacing: -0.02em; }
+.testi__role { font-size: max(12px, calc(var(--u) * 14)); color: var(--muted-4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.testi__person:hover,
+.testi__person:focus-visible,
+.testi__person.is-active { color: var(--fg); }
+.testi__person:hover .testi__avatar { transform: scale(1.08) rotate(-6deg); }
+.testi__person.is-active .testi__avatar { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+/* reduced motion: no timer, so the active line is simply full */
+@media (prefers-reduced-motion: reduce) { .testi__person.is-active .testi__bar i { transform: none; } }
+
 .career__title { margin-bottom: calc(var(--u) * 41); }
 .career__list { list-style: none; margin: 0; padding: 0; }
 .career__item { position: relative; padding: calc(var(--u) * 39) 0; }
@@ -1325,6 +1433,19 @@ a:hover > .roll .roll__inner,
   .resume-strip__meta, .hire-card__meta { font-size: 11px; margin-top: 2px; white-space: nowrap; }
   .resume-strip__btn { padding: 0 14px; font-size: 13px; gap: 6px; }
   .resume-strip__btn svg { width: 14px; height: 14px; }
+  /* testimonials */
+  .testi { padding-bottom: calc(var(--u) * 84); }
+  .testi__head { margin-bottom: 22px; align-items: center; }
+  .testi__nav { gap: 8px; }
+  .testi__count { font-size: 13px; margin-right: 4px; }
+  .testi__arrow { width: 40px; height: 40px; }
+  .testi__arrow svg { width: 17px; height: 17px; }
+  .testi__quote { font-size: calc(var(--u) * 23); max-width: none; line-height: 1.2; }
+  .testi__people { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 14px; margin-top: 30px; }
+  .testi__person { gap: 10px; padding: 14px 0 10px; }
+  .testi__avatar { width: 34px; height: 34px; font-size: 11px; }
+  .testi__name { font-size: 14px; }
+  .testi__role { font-size: 11px; }
   .career__title { font-size: calc(var(--u) * 21); margin-bottom: calc(var(--u) * 18); }
   .career__item { padding: calc(var(--u) * 9) 0; }
   .career__row { font-size: calc(var(--u) * 11); gap: calc(var(--u) * 3.5); }
@@ -1458,7 +1579,7 @@ a:hover > .roll .roll__inner,
   --dot-base: #000000;
   --dot-hot: #000000;
   --dot-alpha: 0.06;
-  --email: #6f6f6c;
+  --email: #8f8f8b;   /* a bit lighter grey in light mode, near-black on hover */
 }
 [data-theme="light"] .page-curtain { background: #e9e9e5; }
 [data-theme="light"] .page-curtain__bar { background: #0d0d0d; }

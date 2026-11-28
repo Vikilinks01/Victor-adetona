@@ -206,6 +206,61 @@
         </a>
       </div>
     </section>
+
+    <!-- Testimonials — placeholder content: replace the quote, name, role and the
+         initials/number in each avatar (or put an <img> inside .testi__avatar) -->
+    <section class="testi wrap" id="testimonials" aria-labelledby="testi-title" data-testi>
+      <div class="testi__head">
+        <h2 class="section-title" id="testi-title" data-split>Kind Words</h2>
+        <div class="testi__nav" data-reveal>
+          <span class="testi__count" aria-hidden="true"><span class="testi__count-now" data-testi-now>01</span><span class="testi__count-sep">/</span>04</span>
+          <button class="testi__arrow" type="button" data-testi-prev aria-label="Previous testimonial">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
+          </button>
+          <button class="testi__arrow" type="button" data-testi-next aria-label="Next testimonial">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="testi__stage" data-testi-stage aria-live="polite">
+        <figure class="testi__slide is-active" id="testi-1" role="tabpanel" aria-labelledby="testi-tab-1">
+          <blockquote class="testi__quote">Victor took a messy brief and came back with an identity that finally felt like us. Clear thinking, sharp craft, and a joy to work with from start to finish.</blockquote>
+        </figure>
+        <figure class="testi__slide" id="testi-2" role="tabpanel" aria-labelledby="testi-tab-2">
+          <blockquote class="testi__quote">Our rebrand landed better than we hoped. Customers noticed straight away, and the system he built makes every new piece easy to design.</blockquote>
+        </figure>
+        <figure class="testi__slide" id="testi-3" role="tabpanel" aria-labelledby="testi-tab-3">
+          <blockquote class="testi__quote">Fast, thoughtful and obsessed with detail. Victor understands business goals as well as he understands type, colour and layout.</blockquote>
+        </figure>
+        <figure class="testi__slide" id="testi-4" role="tabpanel" aria-labelledby="testi-tab-4">
+          <blockquote class="testi__quote">He doesn’t just make things look good. He asks the questions that make the brand make sense, and we’d work with him again in a heartbeat.</blockquote>
+        </figure>
+      </div>
+
+      <div class="testi__people" role="tablist" aria-label="Testimonials" data-reveal>
+        <button class="testi__person is-active" type="button" role="tab" id="testi-tab-1" aria-selected="true" aria-controls="testi-1">
+          <span class="testi__bar" aria-hidden="true"><i></i></span>
+          <span class="testi__avatar" aria-hidden="true">01</span>
+          <span class="testi__who"><span class="testi__name">Client name</span><span class="testi__role">Founder · Company</span></span>
+        </button>
+        <button class="testi__person" type="button" role="tab" id="testi-tab-2" aria-selected="false" aria-controls="testi-2" tabindex="-1">
+          <span class="testi__bar" aria-hidden="true"><i></i></span>
+          <span class="testi__avatar" aria-hidden="true">02</span>
+          <span class="testi__who"><span class="testi__name">Client name</span><span class="testi__role">Marketing Lead · Company</span></span>
+        </button>
+        <button class="testi__person" type="button" role="tab" id="testi-tab-3" aria-selected="false" aria-controls="testi-3" tabindex="-1">
+          <span class="testi__bar" aria-hidden="true"><i></i></span>
+          <span class="testi__avatar" aria-hidden="true">03</span>
+          <span class="testi__who"><span class="testi__name">Client name</span><span class="testi__role">Creative Director · Studio</span></span>
+        </button>
+        <button class="testi__person" type="button" role="tab" id="testi-tab-4" aria-selected="false" aria-controls="testi-4" tabindex="-1">
+          <span class="testi__bar" aria-hidden="true"><i></i></span>
+          <span class="testi__avatar" aria-hidden="true">04</span>
+          <span class="testi__who"><span class="testi__name">Client name</span><span class="testi__role">CEO · Company</span></span>
+        </button>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -249,6 +304,8 @@
   <script src="js/config.js"></script>
   <script src="js/dots.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/sfx.js"></script>
+  <script src="js/testimonials.js"></script>
   <script src="js/home.js"></script>
   <script async src="https://contra.com/static/embed/sdk.js" charset="utf-8"></script>
 </body>
