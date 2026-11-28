@@ -482,8 +482,8 @@ a:hover > .roll .roll__inner,
 .hero__badge-circle { position: absolute; left: calc(var(--hu) * 0.5); top: calc(var(--hu) * 35.4); width: calc(var(--hu) * 108); height: calc(var(--hu) * 103); }
 .hero__badge-lines {
   position: absolute; inset: 0;
-  -webkit-mask: url("../assets/yellow-mask.svg") 0 0 / 100% 100% no-repeat;
-  mask: url("../assets/yellow-mask.svg") 0 0 / 100% 100% no-repeat;
+  -webkit-mask: url("../assets/yellow-mask.svg?v=2") 0 0 / 100% 100% no-repeat;
+  mask: url("../assets/yellow-mask.svg?v=2") 0 0 / 100% 100% no-repeat;
 }
 .hero__badge-lines img { position: absolute; }
 .hero__badge-lines .g1 { left: calc(var(--hu) * 23); top: calc(var(--hu) * 6.015); width: calc(var(--hu) * 96.97); height: calc(var(--hu) * 152.8); }

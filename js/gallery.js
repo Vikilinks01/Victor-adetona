@@ -7,6 +7,7 @@
    ========================================================================== */
 (function () {
   const G = 'assets/gallery/';
+  const V = '?v=2'; // cache-busting version — bump when replacing images
   // [file, w, h, alt, video?]
   const ROWS = [
     [['g01-alat.jpg', 504, 630, 'ALAT awareness campaign'], ['g02-trips-workers.jpg', 504, 630, 'Trips — Workers Day'], ['g03-revival-spa.jpg', 504, 630, 'Revival Spa ad']],
@@ -38,10 +39,10 @@
   root.innerHTML = ROWS.map((row) => `
     <div class="gallery__row" data-gallery-row>
       ${row.map(([file, w, h, alt, video]) => {
-        const i = flat.push({ src: G + file, video: video ? G + video : null, w, h, alt }) - 1;
+        const i = flat.push({ src: G + file + V, video: video ? G + video + V : null, w, h, alt }) - 1;
         const media = video
-          ? `<video src="${G + video}" poster="${G + file}" muted loop playsinline preload="metadata" aria-label="${alt}"></video>`
-          : `<img src="${G + file}" alt="${alt}" loading="lazy" decoding="async">`;
+          ? `<video src="${G + video + V}" poster="${G + file + V}" muted loop playsinline preload="metadata" aria-label="${alt}"></video>`
+          : `<img src="${G + file + V}" alt="${alt}" loading="lazy" decoding="async">`;
         return `<button class="gallery__item${video ? ' gallery__item--video' : ''}" type="button" data-index="${i}" style="--r:${(w / h).toFixed(4)};--ar:${w} / ${h}" aria-label="Open: ${alt}">${media}</button>`;
       }).join('')}
     </div>`).join('');
