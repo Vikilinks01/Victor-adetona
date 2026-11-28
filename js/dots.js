@@ -153,6 +153,9 @@
         const base = cs.getPropertyValue('--dot-base').trim(), hot = cs.getPropertyValue('--dot-hot').trim();
         if (base) this.uniforms.uBase.value.set(base);
         if (hot) this.uniforms.uHot.value.set(hot);
+        // overall strength of the grid (light mode keeps it very faint: --dot-alpha ≈ 0.07)
+        const a = parseFloat(cs.getPropertyValue('--dot-alpha'));
+        this.alphaScale = isNaN(a) ? 1 : a;
       };
       this._applyColors();
       document.addEventListener('themechange', () => { this._applyColors(); if (this.still) this.start(); });
@@ -217,7 +220,7 @@
       this.hover += (this.hoverTarget - this.hover) * 0.06;
       u.uHover.value = this.hover;
       this.opacity += (this.opacityTarget - this.opacity) * 0.08;
-      u.uOpacity.value = this.opacity;
+      u.uOpacity.value = this.opacity * (this.alphaScale == null ? 1 : this.alphaScale);
       u.uScroll.value = (window.scrollY || 0) * 0.35;
       if (this.opacity > 0.005) this.renderer.render(this.scene, this.camera);
       else this.renderer.clear();

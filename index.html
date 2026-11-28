@@ -20,7 +20,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" href="assets/nav-avatar.jpg?v=2">
+  <link rel="icon" href="favicon.ico?v=3" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=3">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3">
 </head>
 <body data-page="home" class="is-loading">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -190,19 +193,15 @@
 
     <!-- Resume -->
     <section class="resume wrap" id="resume" aria-labelledby="resume-title">
-      <div class="resume__inner" data-resume-section>
-        <h2 class="section-title resume__title" id="resume-title" data-split>Resume</h2>
-        <div class="resume__body">
-          <p class="resume__text" data-reveal>Want the full picture? Download my resume for my experience, skills and the brands I’ve helped grow.</p>
-          <a class="resume__btn" href="assets/resume/Victor-Adetona-Resume.pdf" download="Victor-Adetona-Resume.pdf" data-resume data-reveal>
-            <span class="resume__btn-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="arrow" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>
-            </span>
-            <span class="resume__btn-label">Download my resume</span>
-            <span class="resume__btn-meta">PDF</span>
-          </a>
-        </div>
-      </div>
+      <h2 class="section-title resume__title" id="resume-title" data-split>Resume</h2>
+      <a class="resume-card" href="assets/resume/Victor-Adetona-Resume.pdf" download="Victor-Adetona-Resume.pdf" data-resume data-reveal>
+        <span class="resume-card__fill" aria-hidden="true"></span>
+        <span class="resume-card__label" data-resume-label>Download my resume</span>
+        <span class="resume-card__meta">PDF · 34 KB</span>
+        <span class="resume-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="arrow" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>
+        </span>
+      </a>
     </section>
   </main>
 

@@ -157,11 +157,11 @@
       $$('[data-resume]').forEach((a) => {
         if (location.protocol === 'file:') return;
         fetch(a.getAttribute('href'), { method: 'HEAD', cache: 'no-store' }).then((r) => {
-          if (r.ok) return;
+          if (r.status !== 404) return;   // only grey out when the file is definitely missing
           a.setAttribute('aria-disabled', 'true');
           a.removeAttribute('href');
           a.removeAttribute('download');
-          const label = $('.resume__btn-label', a);
+          const label = $('[data-resume-label]', a);
           if (label) label.textContent = 'Resume coming soon';
         }).catch(() => {});
       });
