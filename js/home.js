@@ -96,30 +96,30 @@
     portrait.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
   }
 
-  /* ---------- Mouse parallax (pictures only) + picture hover ---------- */
+  /* ---------- Picture hover (only when the cursor is directly on a picture) ----------
+     Moving around the hero does nothing. Hovering a picture brings it forward, zooms it
+     and lets it drift slightly toward the cursor; leaving sends it back behind the clip art. */
   function setupPointer() {
     if (!APP.finePointer || APP.reduceMotion) return;
-    const layers = [
-      [tubeCard, 26], [portrait, 22]
-    ].map(([el, depth]) => ({
-      depth,
-      x: gsap.quickTo(el, 'x', { duration: 1.1, ease: 'power3' }),
-      y: gsap.quickTo(el, 'y', { duration: 1.1, ease: 'power3' })
-    }));
-    window.addEventListener('pointermove', (e) => {
-      if (window.scrollY > window.innerHeight * 1.2) return;
-      const nx = e.clientX / window.innerWidth - 0.5;
-      const ny = e.clientY / window.innerHeight - 0.5;
-      layers.forEach((l) => { l.x(nx * l.depth); l.y(ny * l.depth); });
-    }, { passive: true });
-
-    // hover: the picture zooms forward so you can look into it (text never moves)
     [tubeCard, portrait].forEach((card, i) => {
+      const xTo = gsap.quickTo(card, 'x', { duration: 0.6, ease: 'power3' });
+      const yTo = gsap.quickTo(card, 'y', { duration: 0.6, ease: 'power3' });
+      let backBehind = null;
       card.addEventListener('pointerenter', () => {
-        gsap.to(card, { scale: 1.12, rotation: i ? -3 : 3, zIndex: 5, duration: 0.8, ease: 'elastic.out(1, 0.6)', overwrite: 'auto' });
+        if (backBehind) { backBehind.kill(); backBehind = null; }
+        gsap.set(card, { zIndex: 5 });
+        gsap.to(card, { scale: 1.12, rotation: i ? -3 : 3, duration: 0.8, ease: 'elastic.out(1, 0.6)', overwrite: 'auto' });
+      });
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        xTo(((e.clientX - r.left) / r.width - 0.5) * 14);
+        yTo(((e.clientY - r.top) / r.height - 0.5) * 10);
       });
       card.addEventListener('pointerleave', () => {
+        xTo(0); yTo(0);
         gsap.to(card, { scale: 1, rotation: 0, duration: 0.9, ease: 'elastic.out(1, 0.6)', overwrite: 'auto' });
+        // back to its place in the layering (behind the badge, sparkle and shapes)
+        backBehind = gsap.delayedCall(0.25, () => { gsap.set(card, { clearProps: 'zIndex' }); backBehind = null; });
       });
     });
   }

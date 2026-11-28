@@ -1,0 +1,8 @@
+# Not part of the website
+_originals/
+.claude/
+assets/img/
+assets/logos/
+assets/svg/
+assets/work-riskoff.gif
+.vercel/

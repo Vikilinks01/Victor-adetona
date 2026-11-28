@@ -417,12 +417,19 @@ a:hover > .roll .roll__inner,
 /* ==========================================================================
    Hero (home)
    ========================================================================== */
+/* Desktop: the hero fills one screen with the composition centred in it, scaled to ~80%
+   of the Figma size (and smaller still on short screens so it always fits). */
 .hero {
-  --hu: var(--u);
+  --hu: min(calc(var(--u) * 0.8), calc(100svh / 1180));
   position: relative;
-  padding-top: calc(var(--u) * 275);
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding-top: max(96px, calc(var(--u) * 150));
   overflow: hidden;
 }
+.hero > .hero__stage { margin-top: auto; flex: none; }
+.hero > .marquee { margin-top: auto; }
 .hero__stage {
   position: relative;
   width: calc(var(--hu) * 1090);
@@ -493,11 +500,11 @@ a:hover > .roll .roll__inner,
 .hero__badge-circle img { width: 100%; height: 100%; }
 
 .hero__intro {
-  width: calc(var(--u) * 1085);
+  width: calc(var(--hu) * 1085 / 0.8 * 0.88);
   max-width: calc(100% - 32px);
-  margin: calc(var(--u) * 55) auto 0;
+  margin: calc(var(--hu) * 55) auto calc(var(--u) * 40);
   text-align: center;
-  font-size: max(17px, calc(var(--u) * 30));
+  font-size: max(16px, calc(var(--hu) * 30 / 0.8 * 0.88));
   line-height: 1.5;
   letter-spacing: -0.02em;
   color: var(--muted);
@@ -1144,12 +1151,15 @@ a:hover > .roll .roll__inner,
   .site-nav__burger { display: block; }
 
   /* hero */
-  .hero { --hu: calc(var(--u) * 0.2725); padding-top: calc(var(--u) * 81); }
+  .hero { --hu: calc(var(--u) * 0.2725); padding-top: calc(var(--u) * 81); display: block; min-height: 0; }
   .hero__intro {
     width: calc(var(--u) * 322);
     margin-top: calc(var(--u) * 46);
+    margin-bottom: 0;
     font-size: calc(var(--u) * 13.4);
   }
+  .hero > .marquee { margin-top: calc(var(--u) * 52); }
+  .hero > .hero__stage { margin-top: 0; }
   .marquee { margin-top: calc(var(--u) * 52); padding-bottom: calc(var(--u) * 40); border-top: 1px solid #2b2b2b; padding-top: calc(var(--u) * 18); width: calc(100% - var(--u) * 37); margin-left: auto; margin-right: auto; -webkit-mask-image: none; mask-image: none; }
   .marquee__group { gap: calc(var(--u) * 52.5); padding-right: calc(var(--u) * 52.5); height: calc(var(--u) * 19.4); }
   .logo--genpact { width: calc(var(--u) * 44.5); height: calc(var(--u) * 19.41); }
