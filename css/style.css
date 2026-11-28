@@ -261,6 +261,12 @@ main, .site-footer { position: relative; z-index: 1; }
   overflow: hidden;
 }
 .loader__caption span { display: block; }
+.loader__caption b, .loader__caption i { font-weight: inherit; font-style: normal; }
+/* hidden until the loader script starts the entrance (avoids a flash of the card) */
+.js .loader__card,
+.js .loader__counter,
+.js .loader__caption { opacity: 0; visibility: hidden; }
+.loader__card { backface-visibility: hidden; will-change: transform, opacity; }
 
 /* ==========================================================================
    Navigation
@@ -758,17 +764,27 @@ a:hover > .roll .roll__inner,
    ========================================================================== */
 .resume { padding-bottom: calc(var(--u) * 220); }
 
-/* a compact "attached file" card: file icon + name on the left, actions on the right */
-.resume-strip {
-  --strip-bg: color-mix(in srgb, var(--fg) 4%, var(--bg));
+/* two separate cards on one row: the resume file (left, wider) and "Hire me" (right) */
+.resume-row {
+  --card-bg: color-mix(in srgb, var(--fg) 4%, var(--bg));
+  --card-pad: max(14px, calc(var(--u) * 18));
+  --action-h: 40px;
+  display: flex;
+  align-items: stretch;
+  gap: max(12px, calc(var(--u) * 16));
+}
+.resume-strip,
+.hire-card {
   display: flex;
   align-items: center;
-  gap: max(14px, calc(var(--u) * 20));
-  padding: max(14px, calc(var(--u) * 18)) max(14px, calc(var(--u) * 18)) max(14px, calc(var(--u) * 18)) max(16px, calc(var(--u) * 22));
+  gap: max(14px, calc(var(--u) * 18));
+  padding: var(--card-pad) var(--card-pad) var(--card-pad) calc(var(--card-pad) + 4px);
   border: 1px solid var(--line-soft);
   border-radius: max(16px, calc(var(--u) * 20));
-  background: var(--strip-bg);
+  background: var(--card-bg);
 }
+.resume-strip { flex: 1 1 auto; min-width: 0; }
+.hire-card { flex: none; }
 .resume-strip__file {
   position: relative;
   flex: none;
@@ -792,28 +808,34 @@ a:hover > .roll .roll__inner,
   border-left: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   border-radius: 0 12px 0 4px;
-  background: var(--strip-bg);
+  background: var(--card-bg);
 }
-.resume-strip__text { flex: 1; min-width: 0; }
-.resume-strip__title {
+.resume-strip__text,
+.hire-card__text { flex: 1; min-width: 0; }
+.resume-strip__title,
+.hire-card__title {
   font-size: max(17px, calc(var(--u) * 22));
   line-height: 1.15;
   letter-spacing: -0.02em;
   font-weight: 500;
 }
-.resume-strip__meta {
+.resume-strip__meta,
+.hire-card__meta {
   margin-top: 4px;
   font-size: max(13px, calc(var(--u) * 14));
   color: var(--muted-2);
   letter-spacing: -0.01em;
 }
-/* actions: small outlined Download + Contra "Hire me" badge, same height, side by side */
-.resume-strip__actions {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  --action-h: 40px;
+/* "Available" gets a small green status dot */
+.hire-card__title::before {
+  content: "";
+  display: inline-block;
+  width: 8px; height: 8px;
+  margin-right: 8px;
+  vertical-align: 0.12em;
+  border-radius: 50%;
+  background: #3ecf6e;
+  box-shadow: 0 0 0 3px color-mix(in srgb, #3ecf6e 22%, transparent);
 }
 .resume-strip__btn {
   flex: none;
@@ -836,7 +858,7 @@ a:hover > .roll .roll__inner,
 .resume-strip__btn:focus-visible { transform: translateY(-2px); border-color: var(--fg); }
 
 /* Contra badge (rendered by contra.com's script as a link + image) */
-.resume-strip__hire { flex: none; display: flex; }
+.hire-card__badge { flex: none; display: flex; align-items: center; min-height: var(--action-h); }
 .contra-badge a { display: block; border-radius: calc(var(--action-h) * 0.17); transition: transform .5s var(--ease-out); }
 .contra-badge a:hover,
 .contra-badge a:focus-visible { transform: translateY(-2px); }
@@ -1297,12 +1319,13 @@ a:hover > .roll .roll__inner,
   /* career */
   .career { padding-top: calc(var(--u) * 50); padding-bottom: calc(var(--u) * 48); }
   .resume { padding-bottom: calc(var(--u) * 80); }
-  .resume-strip { gap: 10px 12px; padding: 14px; border-radius: 16px; flex-wrap: wrap; }
-  /* buttons move to their own row under the file details, lined up with the text */
-  .resume-strip__actions { width: 100%; padding-left: 40px; gap: 8px; --action-h: 34px; }
+  /* the two cards stack; each keeps its button on the right */
+  .resume-row { flex-direction: column; gap: 10px; --action-h: 34px; --card-pad: 14px; }
+  .resume-strip, .hire-card { gap: 12px; border-radius: 16px; }
   .resume-strip__file { width: 28px; height: 34px; font-size: 7px; padding-bottom: 4px; border-radius: 4px 9px 4px 4px; }
-  .resume-strip__title { font-size: 15px; }
-  .resume-strip__meta { font-size: 11px; margin-top: 2px; white-space: nowrap; }
+  .resume-strip__title, .hire-card__title { font-size: 15px; }
+  .resume-strip__meta, .hire-card__meta { font-size: 11px; margin-top: 2px; white-space: nowrap; }
+  .hire-card__title::before { width: 6px; height: 6px; margin-right: 6px; }
   .resume-strip__btn { padding: 0 14px; font-size: 13px; gap: 6px; }
   .resume-strip__btn svg { width: 14px; height: 14px; }
   .career__title { font-size: calc(var(--u) * 21); margin-bottom: calc(var(--u) * 18); }
@@ -1321,8 +1344,27 @@ a:hover > .roll .roll__inner,
   .footer-box__email { font-size: calc(var(--u) * 31.6); padding: calc(var(--u) * 3) calc(var(--u) * 4) calc(var(--u) * 3) calc(var(--u) * 7.4); }
 
   /* loader */
-  .loader__counter { right: 24px; bottom: 40px; }
-  .loader__caption { left: 24px; bottom: 75px; }
+  /* mobile loader: smaller picture in the middle; name + role on the left and a small
+     counter on the right, sharing one bottom line so they can never overlap */
+  .loader__card {
+    width: calc(var(--u) * 186);
+    height: calc(var(--u) * 109.04);       /* same 243 : 142.45 ratio as desktop */
+    min-width: 0; min-height: 0;
+    border-radius: calc(var(--u) * 6.4);
+  }
+  .loader__counter {
+    right: 24px; bottom: calc(32px + env(safe-area-inset-bottom));
+    width: 60px; height: 60px; min-width: 0; min-height: 0;
+  }
+  .loader__pct { font-size: 15px; line-height: 1; }
+  .loader__caption {
+    left: 24px; right: 100px;
+    bottom: calc(43px + env(safe-area-inset-bottom));   /* centred on the 60px counter */
+    font-size: 13px; line-height: 1.3;
+  }
+  .loader__name { display: block; color: var(--fg); font-size: 15px; font-weight: 500; }
+  .loader__sep { display: none; }
+  .loader__role { display: block; }
 
   /* works page */
   .page-head { padding-top: calc(var(--u) * 82); padding-bottom: calc(var(--u) * 40); }

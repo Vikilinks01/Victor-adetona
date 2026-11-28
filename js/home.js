@@ -150,8 +150,19 @@
 
   /* ---------- Loader ---------- */
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  const showLoader = !!loader && !APP.reduceMotion &&
-    !((window.SITE && window.SITE.loaderOncePerSession) && sessionStorage.getItem('va-loader-seen'));
+  // Play the loader on the first visit of a session and on every reload.
+  // (Moving between pages of the site uses the quick curtain instead.)
+  const store = {
+    get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  };
+  const navEntry = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+  const isReload = navEntry ? navEntry.type === 'reload' : (performance.navigation && performance.navigation.type === 1);
+  const oncePerSession = !!(window.SITE && window.SITE.loaderOncePerSession);
+  const showLoader = !!loader && !APP.reduceMotion && (!oncePerSession || isReload || !store.get('va-loader-seen'));
+
+  const settle = (p, ms) => Promise.race([Promise.resolve(p).catch(() => {}), new Promise((r) => setTimeout(r, ms))]);
+  const decoded = (img) => (img.decode ? img.decode() : Promise.resolve()).catch(() => {});
 
   function runLoader() {
     document.body.classList.add('is-loading');
@@ -160,85 +171,96 @@
     const card = $('.loader__card', loader);
     const frames = $$('.pframe', loader);
     const pct = $('.loader__pct', loader);
-    const prog = $('.loader__counter .progress', loader);
+    const ring = $('.loader__counter .progress', loader);
     const counter = $('.loader__counter', loader);
+    const captionBox = $('.loader__caption', loader);
     const caption = $('.loader__caption span', loader);
 
+    // starting state (the CSS keeps all of this hidden until now, so nothing flashes)
+    gsap.set(card, { xPercent: -50, yPercent: -50, x: 0, y: 0, transformOrigin: '50% 50%' });
     gsap.set(frames, { opacity: 1, clipPath: 'inset(100% 0% 0% 0%)' });
     gsap.set(frames[0], { clipPath: 'inset(0% 0% 0% 0%)' });
-    gsap.from(card, { scale: 0.6, autoAlpha: 0, duration: 1.1, ease: EXPO });
-    gsap.from(counter, { scale: 0.7, autoAlpha: 0, duration: 1.1, ease: EXPO, delay: 0.15 });
-    gsap.from(caption, { yPercent: 110, duration: 1, ease: EXPO, delay: 0.25 });
+    gsap.set(caption, { yPercent: 115 });
+    gsap.set(captionBox, { autoAlpha: 1 });
 
-    fieldReady.then(() => { if (field) gsap.fromTo(field, { reveal: 0 }, { reveal: 1, duration: 2.2, ease: 'power2.out' }); });
+    // What has to be ready: every loader frame (decoded, so no frame pops in blank),
+    // then the hero pictures + fonts + dot field before the counter may finish.
+    const framesReady = settle(Promise.all($$('img', loader).map(decoded)), 2500);
+    const heroImgs = $$('[data-hero] img, .site-nav img');
+    const pageReady = settle(Promise.all([
+      ...heroImgs.map(decoded),
+      document.fonts ? document.fonts.ready : null,
+      fieldReady
+    ]), 7000);
 
-    // preload what the first screen needs (skip the heavy GIF)
-    const urls = $$('main img, .loader img')
-      .map((i) => i.currentSrc || i.src)
-      .filter((s, i, a) => s && !/\.gif$/i.test(s) && a.indexOf(s) === i);
-    let loaded = 0; const total = urls.length + 1;
-    urls.forEach((u) => { const im = new Image(); im.onload = im.onerror = () => loaded++; im.src = u; });
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => loaded++);
-    const safety = setTimeout(() => { loaded = total; }, 8000);
+    return framesReady.then(() => new Promise((resolve) => {
+      // 1) entrance
+      gsap.timeline({ defaults: { ease: 'expo.out' } })
+        .fromTo(card, { autoAlpha: 0, scale: 0.86, y: 18 }, { autoAlpha: 1, scale: 1, y: 0, duration: 1.2 }, 0)
+        .fromTo($$('img', frames[0]), { scale: 1.12 }, { scale: 1, duration: 1.6, ease: 'power3.out' }, 0)
+        .fromTo(counter, { autoAlpha: 0, scale: 0.85 }, { autoAlpha: 1, scale: 1, duration: 1.1 }, 0.12)
+        .to(caption, { yPercent: 0, duration: 1.1 }, 0.2);
+      fieldReady.then(() => { if (field) gsap.fromTo(field, { reveal: 0 }, { reveal: 1, duration: 2.4, ease: 'power2.out' }); });
 
-    let shown = 0, frameIdx = 0, z = 2;
-    const MIN = 2700, t0 = performance.now();
-    const swap = (i) => {
-      if (i === frameIdx) return;
-      frameIdx = i; z++;
-      gsap.set(frames[i], { zIndex: z });
-      gsap.fromTo(frames[i], { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.7, ease: 'expo.inOut' });
-      gsap.fromTo($('img', frames[i]), { scale: 1.25 }, { scale: 1, duration: 1, ease: EXPO });
-      gsap.fromTo(card, { scale: 0.96 }, { scale: 1, duration: 0.6, ease: 'back.out(3)' });
-    };
-
-    return new Promise((resolve) => {
-      const tick = () => {
-        const timeP = Math.min(1, (performance.now() - t0) / MIN);
-        const target = Math.min(loaded / total, timeP) * 100;
-        shown += (target - shown) * 0.09;
-        if (target >= 100 && shown > 99.4) shown = 100;
-        pct.textContent = Math.round(shown) + '%';
-        prog.style.strokeDashoffset = String(1 - shown / 100);
-        swap(Math.min(4, Math.floor(shown / 20)));
-        if (shown >= 100) {
-          gsap.ticker.remove(tick);
-          clearTimeout(safety);
-          finishLoader(card, frames, counter, caption, z).then(resolve);
-        }
+      // 2) progress 0 → 100 % — one continuous eased count; the frames change every 20 %
+      let frameIdx = 0, z = 2, ready = false;
+      const swap = (i) => {
+        frameIdx = i; z++;
+        gsap.set(frames[i], { zIndex: z });
+        gsap.fromTo(frames[i], { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.65, ease: 'power3.inOut' });
+        gsap.fromTo($$('img', frames[i]), { scale: 1.14 }, { scale: 1, duration: 1, ease: 'power3.out' });
       };
-      gsap.ticker.add(tick);
-    });
+      const state = { p: 0 };
+      const count = gsap.to(state, {
+        p: 100, duration: 3, ease: 'power1.inOut', delay: 0.35,   // gentle ease → frames change at an even pace
+        onUpdate() {
+          const v = state.p;
+          pct.textContent = Math.round(v) + '%';
+          ring.style.strokeDashoffset = String(1 - v / 100);
+          const i = Math.min(4, Math.floor(v / 20));
+          if (i > frameIdx) swap(i);
+          // hold just before the end if the hero still isn't ready (rare: slow network)
+          if (!ready && v >= 90) count.pause();
+        },
+        onComplete() { finishLoader(card, frames, counter, caption, z).then(resolve); }
+      });
+      pageReady.then(() => { ready = true; if (count.paused()) count.resume(); });
+    }));
   }
 
   function finishLoader(card, frames, counter, caption, z) {
     return new Promise((resolve) => {
-      // wipe back to the photo — the same image that lives in the hero card
+      // the page underneath is laid out and painted now, while only small things move;
+      // every hero piece is still in its hidden starting state
+      document.body.classList.remove('is-loading');
       gsap.set(frames[0], { zIndex: z + 1 });
-      const r = portrait.getBoundingClientRect();
-      const radius = getComputedStyle(portrait).borderRadius;
-      gsap.set(card, { minWidth: 0, minHeight: 0 });
       const tl = gsap.timeline({
         onComplete: () => {
           gsap.set(portrait, { autoAlpha: 1 });
           loader.remove();
-          sessionStorage.setItem('va-loader-seen', '1');
+          store.set('va-loader-seen', '1');
           resolve();
         }
       });
-      tl.fromTo(frames[0], { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.7, ease: 'expo.inOut' })
-        .to(counter, { scale: 0.6, autoAlpha: 0, duration: 0.7, ease: 'expo.in' }, 0.25)
-        .to(caption, { yPercent: -110, duration: 0.6, ease: 'expo.in' }, 0.25)
-        .to(card, {
-          left: r.left + r.width / 2, top: r.top + r.height / 2,
-          width: r.width, height: r.height, borderRadius: radius,
-          duration: 1.25, ease: 'expo.inOut'
-        }, 0.75)
+      // wipe back to the photo — the same picture that lives in the hero card
+      tl.fromTo(frames[0], { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.75, ease: 'power3.inOut' })
+        .fromTo($$('img', frames[0]), { scale: 1.14 }, { scale: 1, duration: 1, ease: 'power3.out' }, 0)
+        .to(counter, { autoAlpha: 0, scale: 0.85, duration: 0.6, ease: 'power2.in' }, 0.15)
+        .to(caption, { yPercent: -115, duration: 0.6, ease: 'power2.in' }, 0.15)
+        // glide into the hero card. Same aspect ratio, so a transform (move + scale) is
+        // enough — no width/height/left/top animation, which is what made it judder.
         .add(() => {
-          document.body.classList.remove('is-loading');
-          playHeroIntro(true);
-        }, 1.35)
-        .to(loader, { backgroundColor: 'rgba(0,0,0,0)', duration: 0.6 }, 1.2);
+          const r = portrait.getBoundingClientRect();
+          const c = card.getBoundingClientRect();
+          gsap.to(card, {
+            x: (r.left + r.width / 2) - (c.left + c.width / 2),
+            y: (r.top + r.height / 2) - (c.top + c.height / 2),
+            scale: r.width / c.width,
+            duration: 1.2, ease: 'expo.inOut'
+          });
+        }, 0.45)
+        .add(() => playHeroIntro(true), 1.0)
+        .to({}, { duration: 0.01 }, 1.65);   // timeline ends when the card has landed
     });
   }
 

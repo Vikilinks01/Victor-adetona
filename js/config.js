@@ -10,7 +10,8 @@ window.SITE = {
   },
   // Links that follow the cursor on hover — off (nothing moves on hover)
   magneticLinks: false,
-  // Show the intro loader once per browser session (set false to always show it)
+  // Intro loader: plays on the first visit of a session and on every reload;
+  // true skips it when arriving from another page of the site (false = always play it)
   loaderOncePerSession: true,
   // Custom animated cursor — off for now (normal system cursor). Set true to turn it back on.
   customCursor: false

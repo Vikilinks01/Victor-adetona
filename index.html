@@ -40,7 +40,7 @@
       <div class="pframe pframe--4"><img src="assets/loader-4.jpg?v=2" alt=""></div>
       <div class="pframe pframe--5"><div class="flip"><img src="assets/loader-5.jpg?v=2" alt=""></div></div>
     </div>
-    <div class="loader__caption"><span>Victor Adetona — Brand Designer</span></div>
+    <div class="loader__caption"><span><b class="loader__name">Victor Adetona</b><i class="loader__sep"> — </i><i class="loader__role">Brand Designer</i></span></div>
     <div class="loader__counter">
       <svg viewBox="0 0 156 156"><circle class="track" cx="78" cy="78" r="77"/><circle class="progress" cx="78" cy="78" r="77" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
       <span class="loader__pct">0%</span>
@@ -193,19 +193,26 @@
 
     <!-- Resume -->
     <section class="resume wrap" id="resume" aria-labelledby="resume-title">
-      <div class="resume-strip" data-reveal>
-        <span class="resume-strip__file" aria-hidden="true">PDF</span>
-        <div class="resume-strip__text">
-          <h2 class="resume-strip__title" id="resume-title">Resume</h2>
-          <p class="resume-strip__meta">Victor Adetona · 2025 · 34 KB</p>
-        </div>
-        <div class="resume-strip__actions">
+      <div class="resume-row">
+        <!-- card 1: the resume file -->
+        <div class="resume-strip" data-reveal>
+          <span class="resume-strip__file" aria-hidden="true">PDF</span>
+          <div class="resume-strip__text">
+            <h2 class="resume-strip__title" id="resume-title">Resume</h2>
+            <p class="resume-strip__meta">Victor Adetona · 2025 · 34 KB</p>
+          </div>
           <a class="resume-strip__btn" href="assets/resume/Victor-Adetona-Resume.pdf" download="Victor-Adetona-Resume.pdf" aria-label="Download resume (PDF, 34 KB)" data-resume>
             <span data-resume-label>Download</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arrow" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>
           </a>
-          <!-- Contra "Hire me" badge: one per theme, the matching one is shown -->
-          <div class="resume-strip__hire">
+        </div>
+        <!-- card 2: Contra "Hire me" badge (one per theme, the matching one is shown) -->
+        <div class="hire-card" data-reveal>
+          <div class="hire-card__text">
+            <p class="hire-card__title">Available for work</p>
+            <p class="hire-card__meta">Freelance &amp; contract</p>
+          </div>
+          <div class="hire-card__badge">
             <div class="contra-hire-me-button contra-badge contra-badge--light" data-analyticsUserId="3a47cfe0-f45e-4835-be7f-18f5949081e8" data-theme="light" data-username="victor_adetona"></div>
             <div class="contra-hire-me-button contra-badge contra-badge--dark" data-analyticsUserId="3a47cfe0-f45e-4835-be7f-18f5949081e8" data-theme="dark" data-username="victor_adetona"></div>
           </div>
