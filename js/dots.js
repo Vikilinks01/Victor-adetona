@@ -88,6 +88,7 @@
     constructor(container) {
       this.container = container;
       this.mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999 };
+      this.still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       this.hover = 0; this.hoverTarget = 0;
       this.opacity = 1; this.opacityTarget = 1;
       this.running = false;
@@ -154,7 +155,8 @@
         if (hot) this.uniforms.uHot.value.set(hot);
       };
       this._applyColors();
-      document.addEventListener('themechange', this._applyColors);
+      document.addEventListener('themechange', () => { this._applyColors(); if (this.still) this.start(); });
+      if (this.still) window.addEventListener('resize', () => this.start());
 
       this._resize();
       this.container.classList.add('is-ready');
@@ -219,6 +221,8 @@
       u.uScroll.value = (window.scrollY || 0) * 0.35;
       if (this.opacity > 0.005) this.renderer.render(this.scene, this.camera);
       else this.renderer.clear();
+      // reduced motion: keep the grid as a still pattern (redrawn only on resize / theme change)
+      if (this.still) { u.uReveal.value = 1; u.uHover.value = 0; this.renderer.render(this.scene, this.camera); this.running = false; return; }
       this.raf = requestAnimationFrame(this._tick);
     }
 

@@ -65,6 +65,7 @@
     const backdrop = box.querySelector('.lightbox__backdrop');
     const chrome = box.querySelectorAll('.lightbox__btn, .lightbox__count');
     let idx = 0, open = false, busy = false, player = null, tile = null;
+    const dialog = APP.modal(box);
 
     const fit = (w, h) => {
       const maxW = Math.min(window.innerWidth * 0.88, 1400), maxH = window.innerHeight * 0.84;
@@ -102,6 +103,7 @@
       if (busy) return;
       busy = true; open = true; tile = t;
       APP.stopScroll();
+      dialog.open(box.querySelector('.lightbox__close'));
       gsap.set(box, { visibility: 'visible' });
       const size = load(i);
       const from = t.getBoundingClientRect();
@@ -123,8 +125,10 @@
     };
 
     const close = () => {
-      if (busy || !open) return;
+      if (!open) return;               // works even mid-spin: interrupt the opening animation
+      gsap.killTweensOf(card);
       busy = true; open = false;
+      dialog.close(tile);
       vid.pause();
       gsap.to(chrome, { autoAlpha: 0, duration: 0.25 });
       gsap.to(backdrop, { opacity: 0, duration: 0.7, delay: 0.3 });

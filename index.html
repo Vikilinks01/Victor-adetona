@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Victor Adetona — Brand Designer</title>
   <meta name="description" content="I design identities while helping brands scale in a competitive market. Portfolio of Victor Adetona, brand designer.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Victor Adetona">
+  <meta property="og:title" content="Victor Adetona — Brand Designer">
+  <meta property="og:description" content="I design identities while helping brands scale in a competitive market. Portfolio of Victor Adetona, brand designer.">
+  <meta property="og:url" content="https://victor-adetona.vercel.app/">
+  <meta property="og:image" content="https://victor-adetona.vercel.app/assets/hero-portrait.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Victor Adetona — Brand Designer">
+  <meta name="twitter:description" content="I design identities while helping brands scale in a competitive market. Portfolio of Victor Adetona, brand designer.">
   <meta name="theme-color" content="#000000">
   <script>document.documentElement.classList.replace('no-js','js');try{if(localStorage.getItem('va-theme')==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,6 +23,7 @@
   <link rel="icon" href="assets/nav-avatar.jpg?v=2">
 </head>
 <body data-page="home" class="is-loading">
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Loader (Figma: Loadup screen 0% → 100%) -->
   <div class="loader" aria-hidden="true">
@@ -54,12 +64,12 @@
       <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false" data-theme-toggle>
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
         <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 14.6A8.5 8.5 0 0 1 9.4 3.7a.6.6 0 0 0-.8-.7 9.5 9.5 0 1 0 12.4 12.4.6.6 0 0 0-.7-.8Z"/></svg>
-      </button>      <button class="site-nav__burger" type="button" aria-label="Open menu" aria-expanded="false" data-menu-open><span></span><span></span><span></span></button>
+      </button>      <button class="site-nav__burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu" data-menu-open><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
 
-  <div class="menu-overlay" role="dialog" aria-modal="true" aria-label="Menu" data-menu>
+  <div class="menu-overlay" id="site-menu" role="dialog" aria-modal="true" aria-label="Menu" data-menu>
     <div class="menu-overlay__top">
       <a class="menu-overlay__avatar" href="index.html" aria-label="Home"><img src="assets/nav-avatar.jpg?v=2" alt=""></a>
       <button class="menu-overlay__close" type="button" aria-label="Close menu" data-menu-close></button>
@@ -71,7 +81,7 @@
     </nav>
   </div>
 
-  <main>
+  <main id="main" tabindex="-1">
     <!-- Hero -->
     <section class="hero" data-hero>
       <h1 class="sr-only">Hi, I'm Victor Adetona — Brand Designer</h1>
@@ -176,6 +186,23 @@
         <li class="career__item"><span class="career__dot"></span><div class="career__row"><span class="career__role">TXT Magazine - Graphic Designer</span><span class="career__date">December 2020 - December 2023</span></div></li>
         <li class="career__item"><span class="career__dot"></span><div class="career__row"><span class="career__role">Quality Studio - Brand Designer</span><span class="career__date">January 2020 - June 2020</span></div></li>
       </ol>
+    </section>
+
+    <!-- Resume -->
+    <section class="resume wrap" id="resume" aria-labelledby="resume-title">
+      <div class="resume__inner" data-resume-section>
+        <h2 class="section-title resume__title" id="resume-title" data-split>Resume</h2>
+        <div class="resume__body">
+          <p class="resume__text" data-reveal>Want the full picture? Download my resume for my experience, skills and the brands I’ve helped grow.</p>
+          <a class="resume__btn" href="assets/resume/Victor-Adetona-Resume.pdf" download="Victor-Adetona-Resume.pdf" data-resume data-reveal>
+            <span class="resume__btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="arrow" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>
+            </span>
+            <span class="resume__btn-label">Download my resume</span>
+            <span class="resume__btn-meta">PDF</span>
+          </a>
+        </div>
+      </div>
     </section>
   </main>
 

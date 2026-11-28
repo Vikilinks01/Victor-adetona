@@ -34,6 +34,8 @@
       this.setupCursor();
       this.setupMagnetic();
       this.setupLinks();
+      this.setupSkipLink();
+      this.setupResume();
       this.prepareReveals();
 
       const enter = () => {
@@ -129,8 +131,81 @@
       const cfg = (window.SITE && window.SITE.socials) || {};
       $$('[data-social]').forEach((a) => {
         const url = cfg[a.dataset.social];
-        if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+        if (url) {
+          a.href = url; a.target = '_blank'; a.rel = 'noopener';
+          const label = a.getAttribute('aria-label') || a.textContent.trim();
+          if (!/new tab/i.test(label)) a.setAttribute('aria-label', `${label} (opens in a new tab)`);
+        }
       });
+    },
+
+    /* ---------------- Skip link: move focus into the content ---------------- */
+    setupSkipLink() {
+      const skip = $('.skip-link');
+      if (!skip) return;
+      skip.addEventListener('click', (e) => {
+        const target = $('#main');
+        if (!target) return;
+        e.preventDefault();
+        target.focus({ preventScroll: true });
+        this.scrollTo(target, { offset: 0 });
+      });
+    },
+
+    /* ---------------- Resume download: grey out until the PDF exists ---------------- */
+    setupResume() {
+      $$('[data-resume]').forEach((a) => {
+        if (location.protocol === 'file:') return;
+        fetch(a.getAttribute('href'), { method: 'HEAD', cache: 'no-store' }).then((r) => {
+          if (r.ok) return;
+          a.setAttribute('aria-disabled', 'true');
+          a.removeAttribute('href');
+          a.removeAttribute('download');
+          const label = $('.resume__btn-label', a);
+          if (label) label.textContent = 'Resume coming soon';
+        }).catch(() => {});
+      });
+    },
+
+    /* ---------------- Accessible pop-ups (menu, image viewers) ----------------
+       Opening: background becomes inert (no tabbing / screen reader behind),
+       focus moves inside, Tab stays inside. Closing: everything restored and
+       focus returns to the control that opened it. */
+    modal(el) {
+      let lastFocus = null, onKey = null;
+      const outside = () => $$('body > *').filter((n) => n !== el && !n.contains(el) && n.tagName !== 'SCRIPT');
+      const focusables = () => $$('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"]), video[controls]', el)
+        .filter((n) => n.offsetParent !== null || n === document.activeElement);
+      return {
+        open(initial) {
+          lastFocus = document.activeElement;
+          el.removeAttribute('aria-hidden');
+          outside().forEach((n) => { n.inert = true; });
+          onKey = (e) => {
+            if (e.key !== 'Tab') return;
+            const f = focusables(); if (!f.length) return;
+            const first = f[0], last = f[f.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+          };
+          document.addEventListener('keydown', onKey);
+          // controls may still be fading in (hidden elements can't take focus) — retry briefly
+          const target = initial || focusables()[0];
+          const tryFocus = (n) => {
+            if (!target || el.getAttribute('aria-hidden') === 'true') return;
+            target.focus({ preventScroll: true });
+            if (document.activeElement !== target && n > 0) setTimeout(() => tryFocus(n - 1), 150);
+          };
+          setTimeout(() => tryFocus(8), 50);
+        },
+        close(returnTo) {
+          el.setAttribute('aria-hidden', 'true');
+          outside().forEach((n) => { n.inert = false; });
+          if (onKey) document.removeEventListener('keydown', onKey);
+          const back = returnTo || lastFocus;
+          if (back && document.body.contains(back)) back.focus({ preventScroll: true });
+        }
+      };
     },
 
     /* ---------------- Active nav ---------------- */
@@ -188,17 +263,22 @@
         .fromTo(menu, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'expo.inOut' })
         .fromTo(lines, { borderBottomColor: 'rgba(106,106,106,0)' }, { borderBottomColor: 'rgba(106,106,106,1)', duration: 0.6, stagger: 0.08 }, 0.45)
         .fromTo(links, { yPercent: 115 }, { yPercent: 0, duration: 0.9, ease: EXPO, stagger: 0.08 }, 0.4);
+      const dialog = this.modal(menu);
+      menu.setAttribute('aria-hidden', 'true');
       const open = () => {
         document.body.classList.add('menu-open');
         openBtn.setAttribute('aria-expanded', 'true');
         this.stopScroll();
         tl.timeScale(1).play();
+        dialog.open($('.menu-overlay__links a', menu));
       };
       const close = () => {
+        if (!document.body.classList.contains('menu-open')) return;
         document.body.classList.remove('menu-open');
         openBtn.setAttribute('aria-expanded', 'false');
         this.startScroll();
         tl.timeScale(1.6).reverse();
+        dialog.close(openBtn);
       };
       openBtn.addEventListener('click', open);
       closeBtn.addEventListener('click', close);
@@ -476,7 +556,10 @@
       cur.textContent = fmt(t);
       dur.textContent = fmt(d);
       if (video.buffered && video.buffered.length && d) buffer.style.transform = `scaleX(${video.buffered.end(video.buffered.length - 1) / d})`;
-      if (interactive) track.setAttribute('aria-valuenow', String(Math.round(p * 100)));
+      if (interactive) {
+        track.setAttribute('aria-valuenow', String(Math.round(p * 100)));
+        track.setAttribute('aria-valuetext', `${fmt(t)} of ${fmt(d)}`);
+      }
     };
     const loop = () => { if (!alive) return; render(); raf = requestAnimationFrame(loop); };
     loop();
@@ -525,6 +608,8 @@
   APP.ambientVideo = function (video) {
     video.muted = true; video.loop = true; video.playsInline = true;
     video.setAttribute('muted', ''); video.setAttribute('playsinline', '');
+    // people who ask their system to reduce motion get a still frame (they can still press play)
+    if (reduceMotion) { video.preload = 'metadata'; return null; }
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (en.isIntersecting) { const p = video.play(); if (p && p.catch) p.catch(() => {}); }
@@ -568,10 +653,24 @@
       }
     };
     fill();
+    // pause control (WCAG 2.2.2): hovering pauses; a button (shown on keyboard focus) toggles it
+    let paused = false, hoverPause = false;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'marquee__toggle';
+    const syncBtn = () => {
+      btn.textContent = paused ? 'Play logo animation' : 'Pause logo animation';
+      btn.setAttribute('aria-pressed', String(paused));
+    };
+    syncBtn();
+    btn.addEventListener('click', () => { paused = !paused; syncBtn(); });
+    root.appendChild(btn);
+    root.addEventListener('mouseenter', () => { hoverPause = true; });
+    root.addEventListener('mouseleave', () => { hoverPause = false; });
     // steady, endless loop — scrolling never speeds it up or reverses it
     let x = 0;
     gsap.ticker.add((time, dt) => {
-      if (reduceMotion) return;
+      if (reduceMotion || paused || hoverPause) return;
       const w = group.offsetWidth;
       x -= baseSpeed * (Math.min(dt, 50) / 1000);
       if (x <= -w) x += w;

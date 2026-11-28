@@ -8,6 +8,9 @@
   if (!project) { location.replace('works.html'); return; }
 
   document.title = `${project.title} — Victor Adetona`;
+  const desc = `${project.title} — ${project.meta[0][1]} case study by Victor Adetona, brand designer.`;
+  document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]').forEach((m) => m.setAttribute('content', desc));
+  document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach((m) => m.setAttribute('content', document.title));
   const main = document.querySelector('[data-case]');
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const arrow = '<svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M22.45 14.217a1.25 1.25 0 0 1 1.767-1.767l6.666 6.667a1.25 1.25 0 0 1 0 1.766l-6.666 6.667a1.25 1.25 0 1 1-1.767-1.767l4.533-4.533H10.833a1.25 1.25 0 1 1 0-2.5h16.15L22.45 14.217Z"/></svg>';
@@ -20,7 +23,7 @@
         <video src="${it.video}" poster="${it.src}" muted loop playsinline preload="metadata" aria-label="${esc(it.alt || '')}"></video>
       </div>
     </figure>` : `
-    <figure class="case-panel" data-panel data-cursor="Zoom" style="margin:0;aspect-ratio:${it.w} / ${it.h}">
+    <figure class="case-panel" data-panel data-cursor="Zoom" role="button" tabindex="0" aria-label="Enlarge image: ${esc(it.alt || 'project image')}" style="margin:0;aspect-ratio:${it.w} / ${it.h}">
       <div class="case-panel__inner">
         <img src="${it.src}" width="${it.w}" height="${it.h}" alt="${esc(it.alt || '')}" ${eager ? '' : 'loading="lazy"'} decoding="async">
       </div>
@@ -44,7 +47,7 @@
       </figure></div>`;
     else if (b.type === 'text') html += `
       <section class="case-text${b.about ? ' case-text--about' : ''}">
-        <h2 class="case-text__label" ${b.label ? 'data-reveal' : ''}>${b.label ? esc(b.label) : ''}</h2>
+        ${b.label ? `<h2 class="case-text__label" data-reveal>${esc(b.label)}</h2>` : '<div class="case-text__label" aria-hidden="true"></div>'}
         <div class="case-text__body">${b.body.map((p) => `<p data-lines>${p}</p>`).join('')}</div>
       </section>`;
   });
@@ -79,6 +82,7 @@
     const view = box.querySelector('.lightbox__img');
     const count = box.querySelector('.lightbox__count');
     let idx = 0, open = false;
+    const dialog = APP.modal(box);
     const show = (i) => {
       idx = (i + imgs.length) % imgs.length;
       view.src = imgs[idx].currentSrc || imgs[idx].src;
@@ -92,13 +96,20 @@
       gsap.to(box.querySelector('.lightbox__backdrop'), { opacity: 1, duration: 0.5 });
       gsap.fromTo(box.querySelectorAll('.lightbox__btn, .lightbox__count'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, delay: 0.2 });
       show(i);
+      dialog.open(box.querySelector('.lightbox__close'));
     };
     const close = () => {
+      if (!open) return;
       open = false; APP.startScroll();
+      dialog.close();
       gsap.to([view, ...box.querySelectorAll('.lightbox__btn, .lightbox__count')], { autoAlpha: 0, duration: 0.3 });
       gsap.to(box.querySelector('.lightbox__backdrop'), { opacity: 0, duration: 0.4, onComplete: () => gsap.set(box, { visibility: 'hidden' }) });
     };
-    imgs.forEach((img, i) => img.closest('.case-panel').addEventListener('click', () => openAt(i)));
+    imgs.forEach((img, i) => {
+      const fig = img.closest('.case-panel');
+      fig.addEventListener('click', () => openAt(i));
+      fig.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openAt(i); } });
+    });
     box.querySelector('.lightbox__close').addEventListener('click', close);
     box.querySelector('.lightbox__backdrop').addEventListener('click', close);
     box.querySelector('.lightbox__prev').addEventListener('click', () => show(idx - 1));

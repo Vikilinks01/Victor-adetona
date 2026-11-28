@@ -130,9 +130,9 @@
     const tl = gsap.timeline({
       scrollTrigger: { trigger: '[data-hero]', start: 'top top', end: 'bottom top', scrub: 0.8 }
     });
-    // the words stay put; only the pictures drift and the stage fades as you leave
-    tl.to(tubeCard, { yPercent: -60, rotation: 10, ease: 'none' }, 0)
-      .to(portrait, { yPercent: -40, rotation: -8, ease: 'none' }, 0)
+    // the words stay put; the pictures drift up (no tilt — they only tilt on hover)
+    tl.to(tubeCard, { yPercent: -60, ease: 'none' }, 0)
+      .to(portrait, { yPercent: -40, ease: 'none' }, 0)
       .to(stage, { autoAlpha: 0.15, ease: 'none' }, 0);
   }
 
