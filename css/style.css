@@ -758,14 +758,16 @@ a:hover > .roll .roll__inner,
    ========================================================================== */
 .resume { padding-bottom: calc(var(--u) * 220); }
 
-/* a compact "attached file" strip — about the height of one career row */
+/* a compact "attached file" card: file icon + name on the left, actions on the right */
 .resume-strip {
+  --strip-bg: color-mix(in srgb, var(--fg) 4%, var(--bg));
   display: flex;
   align-items: center;
-  gap: max(14px, calc(var(--u) * 22));
-  padding: max(16px, calc(var(--u) * 24)) 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  gap: max(14px, calc(var(--u) * 20));
+  padding: max(14px, calc(var(--u) * 18)) max(14px, calc(var(--u) * 18)) max(14px, calc(var(--u) * 18)) max(16px, calc(var(--u) * 22));
+  border: 1px solid var(--line-soft);
+  border-radius: max(16px, calc(var(--u) * 20));
+  background: var(--strip-bg);
 }
 .resume-strip__file {
   position: relative;
@@ -790,40 +792,58 @@ a:hover > .roll .roll__inner,
   border-left: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   border-radius: 0 12px 0 4px;
-  background: var(--bg);
+  background: var(--strip-bg);
 }
 .resume-strip__text { flex: 1; min-width: 0; }
 .resume-strip__title {
-  font-size: max(18px, calc(var(--u) * 28));
+  font-size: max(17px, calc(var(--u) * 22));
   line-height: 1.15;
   letter-spacing: -0.02em;
   font-weight: 500;
 }
 .resume-strip__meta {
   margin-top: 4px;
-  font-size: max(13px, calc(var(--u) * 16));
+  font-size: max(13px, calc(var(--u) * 14));
   color: var(--muted-2);
   letter-spacing: -0.01em;
+}
+/* actions: small outlined Download + Contra "Hire me" badge, same height, side by side */
+.resume-strip__actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  --action-h: 40px;
 }
 .resume-strip__btn {
   flex: none;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  height: max(44px, calc(var(--u) * 52));
-  padding: 0 max(18px, calc(var(--u) * 22));
-  border-radius: 999px;
-  background: var(--fg);
-  color: var(--bg);
-  font-size: max(14px, calc(var(--u) * 17));
+  gap: 8px;
+  height: var(--action-h);
+  padding: 0 16px;
+  border-radius: calc(var(--action-h) * 0.17);   /* same corner as the Contra badge */
+  border: 1px solid var(--line);
+  color: var(--fg);
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out);
+  transition: transform .5s var(--ease-out), border-color .4s ease, background-color .4s ease;
 }
-.resume-strip__btn svg { width: 18px; height: 18px; }
+.resume-strip__btn svg { width: 16px; height: 16px; }
 .resume-strip__btn .arrow { transition: transform .5s var(--ease-out); }
 .resume-strip__btn:hover,
-.resume-strip__btn:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
+.resume-strip__btn:focus-visible { transform: translateY(-2px); border-color: var(--fg); }
+
+/* Contra badge (rendered by contra.com's script as a link + image) */
+.resume-strip__hire { flex: none; display: flex; }
+.contra-badge a { display: block; border-radius: calc(var(--action-h) * 0.17); transition: transform .5s var(--ease-out); }
+.contra-badge a:hover,
+.contra-badge a:focus-visible { transform: translateY(-2px); }
+.contra-badge img { display: block; height: var(--action-h); width: auto; }
+/* show only the badge that suits the current theme */
+:root:not([data-theme="light"]) .contra-badge--light { display: none; }
+[data-theme="light"] .contra-badge--dark { display: none; }
 .resume-strip__btn:hover .arrow { animation: resume-bob .8s var(--ease-out) infinite alternate; }
 @keyframes resume-bob { from { transform: translateY(-2px); } to { transform: translateY(3px); } }
 .resume-strip__btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; pointer-events: none; }
@@ -1277,11 +1297,13 @@ a:hover > .roll .roll__inner,
   /* career */
   .career { padding-top: calc(var(--u) * 50); padding-bottom: calc(var(--u) * 48); }
   .resume { padding-bottom: calc(var(--u) * 80); }
-  .resume-strip { gap: 10px; padding: 12px 0; }
+  .resume-strip { gap: 10px 12px; padding: 14px; border-radius: 16px; flex-wrap: wrap; }
+  /* buttons move to their own row under the file details, lined up with the text */
+  .resume-strip__actions { width: 100%; padding-left: 40px; gap: 8px; --action-h: 34px; }
   .resume-strip__file { width: 28px; height: 34px; font-size: 7px; padding-bottom: 4px; border-radius: 4px 9px 4px 4px; }
   .resume-strip__title { font-size: 15px; }
   .resume-strip__meta { font-size: 11px; margin-top: 2px; white-space: nowrap; }
-  .resume-strip__btn { height: 34px; padding: 0 14px; font-size: 13px; gap: 6px; }
+  .resume-strip__btn { padding: 0 14px; font-size: 13px; gap: 6px; }
   .resume-strip__btn svg { width: 14px; height: 14px; }
   .career__title { font-size: calc(var(--u) * 21); margin-bottom: calc(var(--u) * 18); }
   .career__item { padding: calc(var(--u) * 9) 0; }

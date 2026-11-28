@@ -199,10 +199,17 @@
           <h2 class="resume-strip__title" id="resume-title">Resume</h2>
           <p class="resume-strip__meta">Victor Adetona · 2025 · 34 KB</p>
         </div>
-        <a class="resume-strip__btn" href="assets/resume/Victor-Adetona-Resume.pdf" download="Victor-Adetona-Resume.pdf" aria-label="Download resume (PDF, 34 KB)" data-resume>
-          <span data-resume-label>Download</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arrow" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>
-        </a>
+        <div class="resume-strip__actions">
+          <a class="resume-strip__btn" href="assets/resume/Victor-Adetona-Resume.pdf" download="Victor-Adetona-Resume.pdf" aria-label="Download resume (PDF, 34 KB)" data-resume>
+            <span data-resume-label>Download</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arrow" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>
+          </a>
+          <!-- Contra "Hire me" badge: one per theme, the matching one is shown -->
+          <div class="resume-strip__hire">
+            <div class="contra-hire-me-button contra-badge contra-badge--light" data-analyticsUserId="3a47cfe0-f45e-4835-be7f-18f5949081e8" data-theme="light" data-username="victor_adetona"></div>
+            <div class="contra-hire-me-button contra-badge contra-badge--dark" data-analyticsUserId="3a47cfe0-f45e-4835-be7f-18f5949081e8" data-theme="dark" data-username="victor_adetona"></div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -238,5 +245,6 @@
   <script src="js/dots.js"></script>
   <script src="js/main.js"></script>
   <script src="js/home.js"></script>
+  <script async src="https://contra.com/static/embed/sdk.js" charset="utf-8"></script>
 </body>
 </html>
