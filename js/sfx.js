@@ -23,9 +23,22 @@
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     return ctx;
   }
-  // unlock on the first real gesture
-  const unlock = () => { init(); if (ctx && ctx.state === 'suspended') ctx.resume(); };
-  ['pointerdown', 'keydown', 'touchstart'].forEach((t) => window.addEventListener(t, unlock, { passive: true, capture: true }));
+  // Unlock on real gestures. iPhones only unlock audio from touchend/click and want a
+  // sound started inside that gesture, so a silent blip is played the first time.
+  let primed = false;
+  const unlock = () => {
+    init();
+    if (!ctx) return;
+    if (ctx.state !== 'running') ctx.resume();
+    if (!primed) {
+      primed = true;
+      const s = ctx.createBufferSource();
+      s.buffer = ctx.createBuffer(1, 1, ctx.sampleRate);
+      s.connect(ctx.destination);
+      s.start(0);
+    }
+  };
+  ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'].forEach((t) => window.addEventListener(t, unlock, { passive: true, capture: true }));
 
   const env = (g, t, a, peak, dec) => {
     g.gain.setValueAtTime(0.0001, t);
@@ -68,8 +81,12 @@
       tone({ type: 'triangle', f0: 220, f1: 48, dur: 0.24, peak: 0.6 });
       noise({ dur: 0.35, peak: 0.12, type: 'lowpass', f0: 900, f1: 120, at: 0.03 });
     },
-    // blue shape: soft rising bloop
-    bloop() { tone({ type: 'sine', f0: 320, f1: 760, dur: 0.14, peak: 0.45, attack: 0.008 }); },
+    // blue shape + tube picture: rising bloop. Pitched up with a triangle layer so
+    // small phone speakers (which can't play low sine tones) still sound it clearly.
+    bloop() {
+      tone({ type: 'triangle', f0: 560, f1: 1250, dur: 0.15, peak: 0.55, attack: 0.006 });
+      tone({ type: 'sine', f0: 1120, f1: 2500, dur: 0.12, peak: 0.25, attack: 0.006 });
+    },
     // pink shape: springy boing
     boing() {
       tone({ type: 'triangle', f0: 520, f1: 980, dur: 0.09, peak: 0.35 });

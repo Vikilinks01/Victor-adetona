@@ -328,7 +328,7 @@
       setupPointer();
       setupHeroScroll();
       setupFieldSections();
-      APP.marquee(marquee);
+      APP.marquee(marquee, 38);   // px per second (was 55)
     }
   });
 })();

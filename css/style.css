@@ -921,58 +921,52 @@ a:hover > .roll .roll__inner,
   letter-spacing: -0.035em;
   font-weight: 500;
   color: var(--fg);
-  text-indent: -0.42em;        /* hang the opening quote mark */
+  text-indent: -0.56em;        /* hang the opening quote mark (+ its gap) in the margin */
 }
-.testi__quote::before { content: "“"; color: var(--muted-2); }
-.testi__quote::after { content: "”"; color: var(--muted-2); }
+/* quote marks with a little breathing room from the words */
+.testi__quote::before { content: "“"; margin-right: 0.12em; color: var(--muted-2); }
+.testi__quote::after { content: "”"; margin-left: 0.1em; color: var(--muted-2); }
 .testi__quote * { text-indent: 0; }   /* word masks are inline-blocks: don't inherit the hang */
 .testi__w { will-change: transform; }
 
-/* the four people: tabs on one hairline, the active one fills its line */
-.testi__people {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: calc(var(--u) * 24);
-  margin-top: calc(var(--u) * 80);
-}
-.testi__person {
-  position: relative;
+/* the client of the current testimonial */
+.testi__author {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: calc(var(--u) * 26) 0 4px;
-  min-width: 0;
-  text-align: left;
-  color: var(--muted-2);
-  transition: color .45s ease;
+  margin-top: calc(var(--u) * 48);
 }
-.testi__bar { position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--line-soft); overflow: hidden; }
-.testi__bar i { position: absolute; inset: 0; background: var(--fg); transform: scaleX(0); transform-origin: left center; }
 .testi__avatar {
   flex: none;
   display: grid;
   place-items: center;
-  width: max(40px, calc(var(--u) * 48));
-  height: max(40px, calc(var(--u) * 48));
+  width: max(42px, calc(var(--u) * 52));
+  height: max(42px, calc(var(--u) * 52));
   border-radius: 50%;
-  border: 0.95px solid var(--line);
+  background: var(--fg);
+  color: var(--bg);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
   overflow: hidden;
-  transition: background-color .45s ease, color .45s ease, border-color .45s ease, transform .6s var(--ease-out);
 }
 .testi__avatar img { width: 100%; height: 100%; object-fit: cover; }
 .testi__who { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.testi__name { font-size: max(15px, calc(var(--u) * 19)); font-weight: 500; letter-spacing: -0.02em; }
-.testi__role { font-size: max(12px, calc(var(--u) * 14)); color: var(--muted-4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.testi__person:hover,
-.testi__person:focus-visible,
-.testi__person.is-active { color: var(--fg); }
-.testi__person:hover .testi__avatar { transform: scale(1.08) rotate(-6deg); }
-.testi__person.is-active .testi__avatar { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-/* reduced motion: no timer, so the active line is simply full */
-@media (prefers-reduced-motion: reduce) { .testi__person.is-active .testi__bar i { transform: none; } }
+.testi__mask { display: block; overflow: hidden; }
+.testi__name, .testi__role { display: block; }
+.testi__name { font-size: max(16px, calc(var(--u) * 20)); font-weight: 500; letter-spacing: -0.02em; color: var(--fg); }
+.testi__role { font-size: max(13px, calc(var(--u) * 15)); color: var(--muted-2); }
+
+/* one progress hairline under the testimonial */
+.testi__progress {
+  position: relative;
+  height: 1px;
+  margin-top: calc(var(--u) * 56);
+  background: var(--line-soft);
+  overflow: hidden;
+}
+.testi__progress i { position: absolute; inset: 0; background: var(--fg); transform: scaleX(0); transform-origin: left center; }
+@media (prefers-reduced-motion: reduce) { .testi__progress { display: none; } }
 
 .career__title { margin-bottom: calc(var(--u) * 41); }
 .career__list { list-style: none; margin: 0; padding: 0; }
@@ -1441,11 +1435,11 @@ a:hover > .roll .roll__inner,
   .testi__arrow { width: 40px; height: 40px; }
   .testi__arrow svg { width: 17px; height: 17px; }
   .testi__quote { font-size: calc(var(--u) * 23); max-width: none; line-height: 1.2; }
-  .testi__people { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 14px; margin-top: 30px; }
-  .testi__person { gap: 10px; padding: 14px 0 10px; }
-  .testi__avatar { width: 34px; height: 34px; font-size: 11px; }
-  .testi__name { font-size: 14px; }
-  .testi__role { font-size: 11px; }
+  .testi__author { gap: 12px; margin-top: 22px; }
+  .testi__avatar { width: 38px; height: 38px; font-size: 11px; }
+  .testi__name { font-size: 15px; }
+  .testi__role { font-size: 12px; }
+  .testi__progress { margin-top: 26px; }
   .career__title { font-size: calc(var(--u) * 21); margin-bottom: calc(var(--u) * 18); }
   .career__item { padding: calc(var(--u) * 9) 0; }
   .career__row { font-size: calc(var(--u) * 11); gap: calc(var(--u) * 3.5); }

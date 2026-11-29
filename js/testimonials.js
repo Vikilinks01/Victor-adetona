@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Testimonials — one quote at a time.
+   Testimonials — one quote and its client at a time.
    - the quote words slide up out of / into a mask (crisp, no fades or blur)
-   - the four people below are tabs; a hairline above the active one fills up
-     while it is shown, then the next one plays (auto-advance)
-   - arrows, click, arrow keys, and swipe on touch
+   - the client (avatar, name, role · company) changes with each quote
+   - one hairline fills while a testimonial is shown, then the next one plays
+   - arrows, ← / → keys (when focus is in the section) and swipe on touch
    - auto-advance pauses on hover / keyboard focus / off-screen / hidden tab,
      and is off for reduced motion
    ========================================================================== */
@@ -14,50 +14,58 @@
   const HOLD = 7;            // seconds each testimonial stays up
 
   const slides = $$('.testi__slide', root);
-  const tabs = $$('.testi__person', root);
   const now = $('[data-testi-now]', root);
   const stage = $('[data-testi-stage]', root);
+  const fill = $('.testi__progress i', root);
   const n = slides.length;
   if (!n) return;
 
   const pad = (i) => String(i + 1).padStart(2, '0');
   let idx = 0, busy = false, bar = null, visible = false, hovered = false, focused = false, started = false;
+  const still = APP.reduceMotion || !window.SplitText;
 
-  // words of every quote, each inside its own mask
-  const words = slides.map((s) => {
-    const q = $('.testi__quote', s);
-    if (APP.reduceMotion || !window.SplitText) return [];
-    return SplitText.create(q, { type: 'words', mask: 'words', wordsClass: 'testi__w' }).words;
-  });
+  // per slide: quote words (each in its own mask) + the client parts
+  const parts = slides.map((s) => ({
+    words: still ? [] : SplitText.create($('.testi__quote', s), { type: 'words', mask: 'words', wordsClass: 'testi__w' }).words,
+    avatar: $('.testi__avatar', s),
+    lines: $$('.testi__name, .testi__role', s)
+  }));
 
   gsap.set(slides, { autoAlpha: 0 });
   gsap.set(slides[0], { autoAlpha: 1 });
-  words.forEach((w) => w.length && gsap.set(w, { yPercent: 110 }));
+  if (!still) parts.forEach((p) => {
+    gsap.set(p.words, { yPercent: 110 });
+    gsap.set(p.lines, { yPercent: 110 });
+    gsap.set(p.avatar, { scale: 0, rotation: -30 });
+  });
 
-  function setTabs(i) {
-    tabs.forEach((t, k) => {
-      const on = k === i;
-      t.classList.toggle('is-active', on);
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      slides[k].classList.toggle('is-active', on);
-    });
-    if (now) {
-      if (APP.reduceMotion) now.textContent = pad(i);
-      else gsap.timeline()
-        .to(now, { yPercent: -100, autoAlpha: 0, duration: 0.25, ease: 'power2.in' })
-        .add(() => { now.textContent = pad(i); })
-        .fromTo(now, { yPercent: 100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.5, ease: 'expo.out' });
-    }
+  // animations for one slide's content
+  const inTl = (p, dir = 1) => gsap.timeline()
+    .fromTo(p.words, { yPercent: 110 * dir }, { yPercent: 0, duration: 0.95, ease: 'expo.out', stagger: 0.012 }, 0)
+    .fromTo(p.avatar, { scale: 0, rotation: -30 }, { scale: 1, rotation: 0, duration: 0.9, ease: 'back.out(2.2)' }, 0.2)
+    .fromTo(p.lines, { yPercent: 110 }, { yPercent: 0, duration: 0.8, ease: 'expo.out', stagger: 0.07 }, 0.28);
+  const outTl = (p, dir = 1) => gsap.timeline()
+    .to(p.words, { yPercent: -110 * dir, duration: 0.45, ease: 'power3.in', stagger: 0.006 }, 0)
+    .to(p.lines, { yPercent: -110, duration: 0.35, ease: 'power3.in', stagger: 0.04 }, 0)
+    .to(p.avatar, { scale: 0, rotation: 30, duration: 0.35, ease: 'power3.in' }, 0);
+
+  function setCount(i) {
+    slides.forEach((s, k) => s.classList.toggle('is-active', k === i));
+    if (!now) return;
+    if (still) { now.textContent = pad(i); return; }
+    gsap.timeline()
+      .to(now, { yPercent: -100, autoAlpha: 0, duration: 0.25, ease: 'power2.in' })
+      .add(() => { now.textContent = pad(i); })
+      .fromTo(now, { yPercent: 100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.5, ease: 'expo.out' });
   }
 
-  /* ----- the progress hairline on the active person ----- */
+  /* ----- the progress hairline ----- */
   function runBar() {
     if (bar) bar.kill();
-    $$('.testi__bar i', root).forEach((el) => gsap.set(el, { scaleX: 0 }));
+    if (!fill) return;
+    gsap.set(fill, { scaleX: 0 });
     if (APP.reduceMotion) return;
-    const fill = $('.testi__bar i', tabs[idx]);
-    bar = gsap.fromTo(fill, { scaleX: 0 }, { scaleX: 1, duration: HOLD, ease: 'none', onComplete: () => go(idx + 1) });
+    bar = gsap.fromTo(fill, { scaleX: 0 }, { scaleX: 1, duration: HOLD, ease: 'none', onComplete: () => go(idx + 1, 1) });
     syncPlay();
   }
   function syncPlay() {
@@ -66,27 +74,26 @@
     if (play) bar.play(); else bar.pause();
   }
 
-  /* ----- show quote i ----- */
+  /* ----- show testimonial i ----- */
   function go(i, dir) {
     i = (i + n) % n;
     if (i === idx || busy) return;
     const from = idx;
     dir = dir || (i > from ? 1 : -1);
     idx = i;
-    setTabs(i);
-    if (APP.reduceMotion || !words[i].length) {
+    setCount(i);
+    if (still) {
       gsap.set(slides, { autoAlpha: 0 });
       gsap.set(slides[i], { autoAlpha: 1 });
       runBar();
       return;
     }
     busy = true;
-    const out = words[from], inn = words[i];
     gsap.timeline({ onComplete: () => { busy = false; } })
-      .to(out, { yPercent: -110 * dir, duration: 0.45, ease: 'power3.in', stagger: 0.006 })
+      .add(outTl(parts[from], dir))
       .set(slides[from], { autoAlpha: 0 })
       .set(slides[i], { autoAlpha: 1 }, '<')
-      .fromTo(inn, { yPercent: 110 * dir }, { yPercent: 0, duration: 0.95, ease: 'expo.out', stagger: 0.012 }, '-=0.12');
+      .add(inTl(parts[i], dir), '-=0.12');
     runBar();
   }
 
@@ -94,20 +101,9 @@
   const prev = $('[data-testi-prev]', root), next = $('[data-testi-next]', root);
   if (prev) prev.addEventListener('click', () => go(idx - 1, -1));
   if (next) next.addEventListener('click', () => go(idx + 1, 1));
-  tabs.forEach((t, k) => {
-    t.addEventListener('click', () => go(k));
-    t.addEventListener('keydown', (e) => {
-      let k2 = null;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') k2 = idx + 1;
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') k2 = idx - 1;
-      if (e.key === 'Home') k2 = 0;
-      if (e.key === 'End') k2 = n - 1;
-      if (k2 === null) return;
-      e.preventDefault();
-      const target = (k2 + n) % n;
-      go(target, k2 > idx ? 1 : -1);
-      tabs[target].focus();
-    });
+  root.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1, 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1, -1); }
   });
 
   // swipe the quote on touch screens
@@ -133,7 +129,7 @@
     const begin = () => {
       if (started) return;
       started = true;
-      if (words[0].length) gsap.to(words[0], { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.014 });
+      if (!still) inTl(parts[0], 1);
       runBar();
     };
     if (APP.reduceMotion || !window.ScrollTrigger) { visible = true; begin(); return; }

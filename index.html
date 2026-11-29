@@ -207,8 +207,8 @@
       </div>
     </section>
 
-    <!-- Testimonials — placeholder content: replace the quote, name, role and the
-         initials/number in each avatar (or put an <img> inside .testi__avatar) -->
+    <!-- Testimonials — placeholder content: in each <figure> replace the quote, the name,
+         the "Role · Company" line and the number in the avatar (or put an <img> inside it) -->
     <section class="testi wrap" id="testimonials" aria-labelledby="testi-title" data-testi>
       <div class="testi__head">
         <h2 class="section-title" id="testi-title" data-split>Kind Words</h2>
@@ -223,43 +223,40 @@
         </div>
       </div>
 
+      <!-- each testimonial carries its own client: only the current one is shown -->
       <div class="testi__stage" data-testi-stage aria-live="polite">
-        <figure class="testi__slide is-active" id="testi-1" role="tabpanel" aria-labelledby="testi-tab-1">
+        <figure class="testi__slide is-active" role="group" aria-roledescription="testimonial" aria-label="1 of 4">
           <blockquote class="testi__quote">Victor took a messy brief and came back with an identity that finally felt like us. Clear thinking, sharp craft, and a joy to work with from start to finish.</blockquote>
+          <figcaption class="testi__author">
+            <span class="testi__avatar" aria-hidden="true">01</span>
+            <span class="testi__who"><span class="testi__mask"><span class="testi__name">Client name</span></span><span class="testi__mask"><span class="testi__role">Founder · Company</span></span></span>
+          </figcaption>
         </figure>
-        <figure class="testi__slide" id="testi-2" role="tabpanel" aria-labelledby="testi-tab-2">
+        <figure class="testi__slide" role="group" aria-roledescription="testimonial" aria-label="2 of 4">
           <blockquote class="testi__quote">Our rebrand landed better than we hoped. Customers noticed straight away, and the system he built makes every new piece easy to design.</blockquote>
+          <figcaption class="testi__author">
+            <span class="testi__avatar" aria-hidden="true">02</span>
+            <span class="testi__who"><span class="testi__mask"><span class="testi__name">Client name</span></span><span class="testi__mask"><span class="testi__role">Marketing Lead · Company</span></span></span>
+          </figcaption>
         </figure>
-        <figure class="testi__slide" id="testi-3" role="tabpanel" aria-labelledby="testi-tab-3">
+        <figure class="testi__slide" role="group" aria-roledescription="testimonial" aria-label="3 of 4">
           <blockquote class="testi__quote">Fast, thoughtful and obsessed with detail. Victor understands business goals as well as he understands type, colour and layout.</blockquote>
+          <figcaption class="testi__author">
+            <span class="testi__avatar" aria-hidden="true">03</span>
+            <span class="testi__who"><span class="testi__mask"><span class="testi__name">Client name</span></span><span class="testi__mask"><span class="testi__role">Creative Director · Studio</span></span></span>
+          </figcaption>
         </figure>
-        <figure class="testi__slide" id="testi-4" role="tabpanel" aria-labelledby="testi-tab-4">
+        <figure class="testi__slide" role="group" aria-roledescription="testimonial" aria-label="4 of 4">
           <blockquote class="testi__quote">He doesn’t just make things look good. He asks the questions that make the brand make sense, and we’d work with him again in a heartbeat.</blockquote>
+          <figcaption class="testi__author">
+            <span class="testi__avatar" aria-hidden="true">04</span>
+            <span class="testi__who"><span class="testi__mask"><span class="testi__name">Client name</span></span><span class="testi__mask"><span class="testi__role">CEO · Company</span></span></span>
+          </figcaption>
         </figure>
       </div>
 
-      <div class="testi__people" role="tablist" aria-label="Testimonials" data-reveal>
-        <button class="testi__person is-active" type="button" role="tab" id="testi-tab-1" aria-selected="true" aria-controls="testi-1">
-          <span class="testi__bar" aria-hidden="true"><i></i></span>
-          <span class="testi__avatar" aria-hidden="true">01</span>
-          <span class="testi__who"><span class="testi__name">Client name</span><span class="testi__role">Founder · Company</span></span>
-        </button>
-        <button class="testi__person" type="button" role="tab" id="testi-tab-2" aria-selected="false" aria-controls="testi-2" tabindex="-1">
-          <span class="testi__bar" aria-hidden="true"><i></i></span>
-          <span class="testi__avatar" aria-hidden="true">02</span>
-          <span class="testi__who"><span class="testi__name">Client name</span><span class="testi__role">Marketing Lead · Company</span></span>
-        </button>
-        <button class="testi__person" type="button" role="tab" id="testi-tab-3" aria-selected="false" aria-controls="testi-3" tabindex="-1">
-          <span class="testi__bar" aria-hidden="true"><i></i></span>
-          <span class="testi__avatar" aria-hidden="true">03</span>
-          <span class="testi__who"><span class="testi__name">Client name</span><span class="testi__role">Creative Director · Studio</span></span>
-        </button>
-        <button class="testi__person" type="button" role="tab" id="testi-tab-4" aria-selected="false" aria-controls="testi-4" tabindex="-1">
-          <span class="testi__bar" aria-hidden="true"><i></i></span>
-          <span class="testi__avatar" aria-hidden="true">04</span>
-          <span class="testi__who"><span class="testi__name">Client name</span><span class="testi__role">CEO · Company</span></span>
-        </button>
-      </div>
+      <!-- one hairline that fills while the current testimonial is shown -->
+      <div class="testi__progress" aria-hidden="true"><i></i></div>
     </section>
   </main>
 
