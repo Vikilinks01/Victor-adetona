@@ -768,7 +768,7 @@ a:hover > .roll .roll__inner,
 /* ==========================================================================
    Resume (right under Career) + "Hire me" box (right above the footer box)
    ========================================================================== */
-.resume { padding-bottom: calc(var(--u) * 150); }
+.resume { padding-bottom: calc(var(--u) * 230); }   /* room before the testimonials */
 
 .resume,
 .hire-card {
@@ -871,7 +871,7 @@ a:hover > .roll .roll__inner,
 /* ==========================================================================
    Testimonials (between the resume card and the "Hire me" box)
    ========================================================================== */
-.testi { padding-bottom: calc(var(--u) * 170); }
+.testi { padding-bottom: calc(var(--u) * 230); }   /* room before the Hire me box */
 .testi__head {
   display: flex;
   align-items: flex-end;
@@ -1417,7 +1417,7 @@ a:hover > .roll .roll__inner,
 
   /* career */
   .career { padding-top: calc(var(--u) * 50); padding-bottom: 16px; }
-  .resume { padding-bottom: calc(var(--u) * 72); }
+  .resume { padding-bottom: calc(var(--u) * 112); }
   .resume, .hire-card { --action-h: 34px; --card-pad: 14px; }
   .resume-strip, .hire-card { gap: 12px; }
   .resume-strip { border-radius: 16px; }
@@ -1428,7 +1428,7 @@ a:hover > .roll .roll__inner,
   .resume-strip__btn { padding: 0 14px; font-size: 13px; gap: 6px; }
   .resume-strip__btn svg { width: 14px; height: 14px; }
   /* testimonials */
-  .testi { padding-bottom: calc(var(--u) * 84); }
+  .testi { padding-bottom: calc(var(--u) * 112); }
   .testi__head { margin-bottom: 22px; align-items: center; }
   .testi__nav { gap: 8px; }
   .testi__count { font-size: 13px; margin-right: 4px; }
