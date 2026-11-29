@@ -82,7 +82,7 @@
     gsap.set(frames, { opacity: 1, clipPath: 'inset(100% 0% 0% 0%)' });
     gsap.set(frames[0], { clipPath: 'inset(0% 0% 0% 0%)', zIndex: z });
     const next = () => {
-      sfx('laser');
+      sfx('boing');            // same sound as the pink shape
       if (busy) return;
       busy = true;
       idx = (idx + 1) % frames.length;
@@ -98,14 +98,14 @@
   }
 
   /* ---------- Sounds + playful hero bits ----------
-     portrait click → laser (in setupPortraitSwitch), tube picture click → blaster shot,
+     portrait click → boing (like the pink shape), tube picture click → bloop (like the blue shape),
      blue shape → bloop on hover / pop on click, pink shape → boing on hover / twinkle on click.
      Hovering or tapping a shape gives it a quick zoom that springs back while it keeps floating. */
   function sfx(name) { if (window.SFX) window.SFX.play(name); }
   function setupHeroFun() {
     const img = $('img', tubeCard);
     tubeCard.addEventListener('click', () => {
-      sfx('blaster');
+      sfx('bloop');            // same sound as the blue shape
       if (APP.reduceMotion || !img) return;
       gsap.fromTo(img, { scale: 1.14 }, { scale: 1, duration: 0.7, ease: 'expo.out', overwrite: 'auto' });
     });
