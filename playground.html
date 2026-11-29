@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gallery — Victor Adetona</title>
-  <meta name="description" content="Campaigns, social design, packaging and brand pieces by Victor Adetona.">
+  <title>Playground — Victor Adetona</title>
+  <meta name="description" content="Posters, logos, motion, illustration, campaigns and packaging by Victor Adetona.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Victor Adetona">
-  <meta property="og:title" content="Gallery — Victor Adetona">
-  <meta property="og:description" content="Campaigns, social design, packaging and brand pieces by Victor Adetona.">
-  <meta property="og:url" content="https://victor-adetona.vercel.app/gallery">
+  <meta property="og:title" content="Playground — Victor Adetona">
+  <meta property="og:description" content="Posters, logos, motion, illustration, campaigns and packaging by Victor Adetona.">
+  <meta property="og:url" content="https://victor-adetona.vercel.app/playground">
   <meta property="og:image" content="https://victor-adetona.vercel.app/assets/og-hero.jpg?v=1">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -17,8 +17,8 @@
   <meta property="og:image:alt" content="Hi, I'm Victor Adetona: brand designer portfolio">
   <meta name="twitter:image" content="https://victor-adetona.vercel.app/assets/og-hero.jpg?v=1">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Gallery — Victor Adetona">
-  <meta name="twitter:description" content="Campaigns, social design, packaging and brand pieces by Victor Adetona.">
+  <meta name="twitter:title" content="Playground — Victor Adetona">
+  <meta name="twitter:description" content="Posters, logos, motion, illustration, campaigns and packaging by Victor Adetona.">
   <meta name="theme-color" content="#000000">
   <script>document.documentElement.classList.replace('no-js','js');try{if(localStorage.getItem('va-theme')==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +30,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=3">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3">
 </head>
-<body data-page="gallery">
+<body data-page="playground">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <div class="page-curtain" aria-hidden="true"><div class="page-curtain__bar"></div></div>
@@ -45,7 +45,7 @@
       <div class="site-nav__right">
       <nav class="site-nav__links" aria-label="Primary">
         <a href="works.html" data-magnetic><span class="roll"><span class="roll__inner"><span>Work</span><span>Work</span></span></span></a>
-        <a href="gallery.html" data-magnetic><span class="roll"><span class="roll__inner"><span>Gallery</span><span>Gallery</span></span></span></a>
+        <a href="playground.html" data-magnetic><span class="roll"><span class="roll__inner"><span>Playground</span><span>Playground</span></span></span></a>
         <a href="index.html#about" data-magnetic><span class="roll"><span class="roll__inner"><span>About</span><span>About</span></span></span></a>
       </nav>
       <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false" data-theme-toggle>
@@ -64,13 +64,40 @@
     <nav class="menu-overlay__links" aria-label="Mobile">
       <a href="index.html"><span>Home</span></a>
       <a href="works.html"><span>Work</span></a>
-      <a href="gallery.html"><span>Gallery</span></a>
+      <a href="playground.html"><span>Playground</span></a>
     </nav>
   </div>
 
   <main id="main" tabindex="-1">
-    <h1 class="sr-only">Gallery</h1>
-    <section class="gallery" data-gallery></section>
+    <!-- page head: title + the Grid / Reel view switch -->
+    <header class="pg-head">
+      <h1 class="pg-head__title" data-split>Playground</h1>
+      <p class="pg-head__meta" data-reveal><span data-pg-total>61</span> pieces · posters, logos, motion &amp; illustration</p>
+      <div class="pg-switch" role="group" aria-label="View" data-reveal>
+        <span class="pg-switch__pill" aria-hidden="true"></span>
+        <button class="pg-switch__btn is-active" type="button" data-view="grid" aria-pressed="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="5.5" height="5.5" rx="1.2"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1.2"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1.2"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1.2"/></svg>
+          <span>Grid</span>
+        </button>
+        <button class="pg-switch__btn" type="button" data-view="reel" aria-pressed="false">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6.5" y="3.5" width="7" height="13" rx="1.4"/><path d="M3 6v8M17 6v8"/></svg>
+          <span>Reel</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="gallery" data-gallery aria-label="Grid view"></section>
+
+    <!-- Reel view: a 3D cover-flow you drag, scroll or arrow through -->
+    <section class="reel" data-reel aria-label="Reel view" aria-roledescription="carousel" hidden>
+      <div class="reel__stage" data-reel-stage></div>
+      <div class="reel__info">
+        <p class="reel__title"><span class="reel__mask"><span data-reel-title></span></span></p>
+        <p class="reel__count" aria-live="polite"><span data-reel-now>01</span> / <span data-reel-total>61</span></p>
+      </div>
+      <div class="reel__bar" aria-hidden="true"><i data-reel-fill></i></div>
+      <p class="reel__hint"><span class="reel__hint-desk">Drag, scroll or use the arrow keys · click the front piece to see it full size</span><span class="reel__hint-touch">Swipe to browse · tap the front piece to see it full size</span></p>
+    </section>
   </main>
 
   <div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
@@ -81,7 +108,6 @@
           <img class="lightbox__img" alt="">
           <video class="lightbox__video" playsinline loop preload="metadata" hidden></video>
         </div>
-        <div class="lightbox__face lightbox__face--back" aria-hidden="true"></div>
       </div>
     </div>
     <button class="lightbox__btn lightbox__close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14M19 5L5 19"/></svg></button>

@@ -1,6 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/gallery", "destination": "/playground", "permanent": true },
+    { "source": "/gallery.html", "destination": "/playground", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/assets/gallery/:file(g(?:3[3-9]|[45][0-9]|6[01])-.+)", "destination": "/:file" },
     { "source": "/assets/gallery/:path*", "destination": "/batch-2/assets/gallery/:path*" },

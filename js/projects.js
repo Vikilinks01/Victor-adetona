@@ -21,8 +21,7 @@ window.PROJECTS = [
       { type: 'panel', src: 'assets/cases/riskoff/01.jpg?v=2', video: 'assets/cases/riskoff/01.mp4?v=2', w: 1568, h: 667, alt: 'Riskoff Cleaning logo on a soft blue background' },
       { type: 'text', label: 'Introduction', body: [
         '<span class="w">In a service industry where customers invite a business into their homes, offices, or other personal and professional spaces, trust is an important part of the buying decision.</span>',
-        'The branding project focuses on establishing a recognizable visual identity for <span class="w">Riskoff Cleaning</span>, one that reflects the company\'s service offering while helping it present itself as a credible and professional cleaning brand. The project considers how the brand should be perceived, how its visual elements should work together, and how the identity can be applied consistently across different customer touchpoints.',
-        'The logo idea came from combining the letter “R” and the shining symbol to'
+        'The branding project focuses on establishing a recognizable visual identity for <span class="w">Riskoff Cleaning</span>, one that reflects the company\'s service offering while helping it present itself as a credible and professional cleaning brand. The project considers how the brand should be perceived, how its visual elements should work together, and how the identity can be applied consistently across different customer touchpoints.'
       ] },
       { type: 'panel', src: 'assets/cases/riskoff/02.jpg?v=2', w: 1568, h: 803, alt: 'Cleaner vacuuming a living room in Riskoff uniform' },
       { type: 'text', label: 'The Logo', body: [
