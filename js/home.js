@@ -103,7 +103,7 @@
      Hovering or tapping a shape gives it a quick zoom that springs back while it keeps floating. */
   function sfx(name) { if (window.SFX) window.SFX.play(name); }
   function setupHeroFun() {
-    const img = $('img', tubeCard);
+    const img = $('[data-mocks]', tubeCard) || $('img', tubeCard);   // punch the whole frame (any mockup showing)
     tubeCard.addEventListener('click', () => {
       sfx('bloop');            // same sound as the blue shape
       if (APP.reduceMotion || !img) return;
@@ -126,6 +126,35 @@
       });
       el.addEventListener('click', () => { sfx(clickSound); zoom(el, 1.3); });
     });
+  }
+
+  /* ---------- First-line picture: mockups looping with match cuts ----------
+     Each mockup's subject sits in the same spot of the frame at a similar size
+     (--x / --y focal point + data-z zoom). On every cut the picture pushes in on
+     its subject, cuts hard on the push, and the next one lands from the same push
+     and settles — so the eye stays on one spot while the work changes.
+     About 2s per mockup, looping forever. */
+  function setupMatchCut() {
+    const box = $('[data-mocks]', tubeCard);
+    if (!box || APP.reduceMotion) return;
+    const slides = $$('img', box);
+    if (slides.length < 2) return;
+    const base = slides.map((s) => parseFloat(s.dataset.z) || 1);
+    const PUSH = 1.14;          // how far each shot pushes in on its subject at the cut
+    const IN = 0.3, OUT = 0.55, HOLD = 1.1;   // ≈ 1.95s per mockup
+    let i = 0, z = 1;
+    slides.forEach((s, k) => gsap.set(s, { scale: base[k], autoAlpha: k ? 0 : 1, zIndex: k ? 0 : 1 }));
+    const cut = () => {
+      const a = slides[i], n = (i + 1) % slides.length, b = slides[n];
+      if (!b.complete) { gsap.delayedCall(0.4, cut); return; }   // wait for a not-yet-loaded mockup
+      const ai = i;
+      gsap.timeline({ onComplete: () => { i = n; gsap.delayedCall(HOLD, cut); } })
+        .to(a, { scale: base[ai] * PUSH, duration: IN, ease: 'power2.in' })
+        .set(b, { scale: base[n] * PUSH, autoAlpha: 1, zIndex: ++z })      // the hard cut
+        .set(a, { autoAlpha: 0, scale: base[ai] })
+        .to(b, { scale: base[n], duration: OUT, ease: 'expo.out' });
+    };
+    gsap.delayedCall(HOLD + OUT, cut);
   }
 
   /* ---------- Picture hover (only when the cursor is directly on a picture) ----------
@@ -226,7 +255,7 @@
     // What has to be ready: every loader frame (decoded, so no frame pops in blank),
     // then the hero pictures + fonts + dot field before the counter may finish.
     const framesReady = settle(Promise.all($$('img', loader).map(decoded)), 2500);
-    const heroImgs = $$('[data-hero] img, .site-nav img');
+    const heroImgs = $$('[data-hero] img:not([data-defer]), .site-nav img');   // mockups load in the background
     const pageReady = settle(Promise.all([
       ...heroImgs.map(decoded),
       document.fonts ? document.fonts.ready : null,
@@ -325,6 +354,7 @@
     onEnter() {
       setupPortraitSwitch();
       setupHeroFun();
+      setupMatchCut();
       setupPointer();
       setupHeroScroll();
       setupFieldSections();
