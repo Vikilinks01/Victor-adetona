@@ -675,15 +675,9 @@ a:hover > .roll .roll__inner,
 .wc-handy { --h: calc(var(--u) * 586); --tgap: calc(var(--u) * 32); }
 .wc-handy .work-card__inner > img { left: -5.013%; top: 0; width: 110.411%; height: 100%; }
 .wc-dircas { --h: calc(var(--u) * 521); --tgap: calc(var(--u) * 35); }
-.wc-dircas .work-card__peach {
-  position: absolute;
-  left: -27.225%; top: -11.516%;
-  width: 151.146%; height: 148.944%;
-  background: #ffe7dc;
-  border-radius: calc(var(--u) * 22.72);
-  overflow: hidden;
-}
-.wc-dircas .work-card__peach img { position: absolute; left: 9.193%; top: 0.177%; width: 81.614%; height: 85.966%; object-fit: cover; }
+/* Figma "Frame 10" (764 × 521): the blue telehealth illustration fills the card */
+.wc-dircas .work-card__media { background: #8fc0ec; }
+.wc-dircas .work-card__inner > img { left: 0; top: 0; width: 100%; height: 100%; }
 .wc-jey { --h: calc(var(--u) * 586); --tgap: calc(var(--u) * 32); }
 .wc-jey .work-card__inner > img { left: -9.897%; top: 0; width: 117.738%; height: 104.266%; }
 .wc-hybrid { --h: calc(var(--u) * 586); --tgap: calc(var(--u) * 35); }
