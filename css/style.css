@@ -623,7 +623,8 @@ a:hover > .roll .roll__inner,
 .works__col { display: flex; flex-direction: column; }
 
 .work-card { display: block; position: relative; }
-.work-card + .work-card { margin-top: var(--gap, calc(var(--u) * 145)); }
+/* space between rows: half of the Figma gaps (each card's --gap); card sizes unchanged */
+.work-card + .work-card { margin-top: calc(var(--gap, calc(var(--u) * 145)) * 0.5); }
 .work-card__media {
   position: relative;
   height: var(--h);
@@ -702,7 +703,7 @@ a:hover > .roll .roll__inner,
 .work-card--static:hover .roll__inner,
 .work-card--static:focus-visible .roll__inner { transform: translateY(-100%); }
 .work-card__title-lock {
-  width: calc(var(--u) * 30); height: calc(var(--u) * 30);
+  width: calc(var(--u) * 25); height: calc(var(--u) * 25);
   min-width: 16px; min-height: 16px;
   margin-left: calc(var(--u) * 6);
   opacity: .7;
@@ -925,7 +926,7 @@ a:hover > .roll .roll__inner,
   letter-spacing: -0.035em;
   font-weight: 500;
   color: var(--fg);
-  text-indent: -0.56em;        /* hang the opening quote mark (+ its gap) in the margin */
+  text-indent: 0;              /* the opening quote mark sits on the page margin, like all other text */
 }
 /* quote marks with a little breathing room from the words */
 .testi__quote::before { content: "“"; margin-right: 0.12em; color: var(--muted-2); }
@@ -1516,7 +1517,7 @@ body.is-reel .pg-head__title { font-size: max(36px, calc(var(--u) * 84)); }
   .works__grid { display: flex; flex-direction: column; align-items: stretch; }
   .works__col { display: contents; }
   .work-card + .work-card { margin-top: 0; }
-  .work-card { margin-bottom: calc(var(--u) * 37); }
+  .work-card { margin-bottom: calc(var(--u) * 20); }
   .work-card__title { font-size: calc(var(--u) * 14.5); margin-top: calc(var(--u) * 13); gap: calc(var(--u) * 3); }
   .work-card__title img { width: calc(var(--u) * 18.3); height: calc(var(--u) * 18.3); min-width: 0; min-height: 0; }
   .work-card__media { border-radius: calc(var(--u) * 4); }
@@ -1526,6 +1527,11 @@ body.is-reel .pg-head__title { font-size: max(36px, calc(var(--u) * 84)); }
   .wc-dircas { --h: calc(var(--u) * 257.3); order: 4; }
   .wc-jey { --h: calc(var(--u) * 256.4); order: 5; }
   .wc-hybrid { --h: calc(var(--u) * 256.4); order: 6; }
+  /* Hybrid Frontier lock: sized for a phone (the desktop sizes were far too big here) */
+  .work-card__lock { gap: 10px; }
+  .work-card__lock-icon { width: 42px; height: 42px; min-width: 0; min-height: 0; }
+  .work-card__lock-text { font-size: 14px; }
+  .work-card__title-lock { width: 13px; height: 13px; min-width: 0; min-height: 0; margin-left: 4px; }
 
   /* career */
   .career { padding-top: calc(var(--u) * 50); padding-bottom: 16px; }
