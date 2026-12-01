@@ -212,7 +212,7 @@
     /* ---------------- Active nav ---------------- */
     setupActiveNav() {
       const page = document.body.dataset.page;
-      const map = { works: 'works.html', project: 'works.html', playground: 'playground.html' };
+      const map = { works: 'works.html', project: 'works.html', archive: 'archive.html' };
       const href = map[page];
       if (!href) return;
       $$('.site-nav__links a').forEach((a) => {

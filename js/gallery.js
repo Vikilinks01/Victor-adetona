@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Playground — two ways to browse the same pieces:
+   Archive — two ways to browse the same pieces:
    - Grid: the "Bento Gallery" rows from Figma (1:127634). flex-grow = aspect
      ratio, so every image in a row shares one height and keeps its Figma size.
    - Reel: a 3D cover-flow. Drag / swipe, scroll, or use the arrow keys; the

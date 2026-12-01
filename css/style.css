@@ -1171,7 +1171,7 @@ a:hover > .roll .roll__inner,
 .case-nav__next:hover svg { transform: translateX(6px); }
 
 /* ==========================================================================
-   Playground (was "Gallery") — page head + Grid / Reel switch
+   Archive (was "Gallery", then "Playground") — page head + Grid / Reel switch
    ========================================================================== */
 .pg-head {
   max-width: 1728px;
@@ -1336,7 +1336,7 @@ body.is-reel .pg-head__title { font-size: max(36px, calc(var(--u) * 84)); }
   border-radius: 12px;
   object-fit: contain;
 }
-/* viewer card (Playground): zooms out of its tile, slides between pieces */
+/* viewer card (Archive): zooms out of its tile, slides between pieces */
 .lightbox__stage { position: relative; z-index: 1; }
 .lightbox__card { position: relative; will-change: transform, opacity; }
 .lightbox__face { border-radius: 12px; overflow: hidden; }
