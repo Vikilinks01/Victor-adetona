@@ -377,7 +377,10 @@ a:hover > .roll .roll__inner,
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: #424242;
+  /* frosted glass: the page shows through, softly blurred */
+  background: rgba(40, 40, 40, 0.55);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
   clip-path: inset(0 0 100% 0);
   visibility: hidden;
   padding: 0 16px;
@@ -1714,7 +1717,7 @@ body.is-reel .pg-head__title { font-size: max(36px, calc(var(--u) * 84)); }
 [data-theme="light"] .theme-toggle:hover { background: rgba(0, 0, 0, 0.1); }
 [data-theme="light"] .site-nav__burger { background: #fff; border-color: #d9d9d4; }
 [data-theme="light"] .site-nav__burger span { background: #0d0d0d; }
-[data-theme="light"] .menu-overlay { background: #e7e7e3; }
+[data-theme="light"] .menu-overlay { background: rgba(236, 236, 232, 0.6); }
 [data-theme="light"] .menu-overlay__links a { border-bottom-color: #b9b9b3; }
 /* white SVG artwork (client logos, arrows, sparkle) turns black */
 [data-theme="light"] .logo img,
