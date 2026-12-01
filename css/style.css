@@ -328,7 +328,7 @@ html.is-locked, html.is-locked body { overflow: hidden; overscroll-behavior: non
   align-items: flex-start;
   gap: calc(var(--u) * 39.5);
   font-weight: 600;
-  font-size: max(13px, calc(var(--u) * 19.75));
+  font-size: max(12px, calc(var(--u) * 16.75));
   letter-spacing: -0.02em;
   text-transform: uppercase;
   line-height: 1.215;
@@ -919,9 +919,9 @@ a:hover > .roll .roll__inner,
 .testi__slide:not(.is-active) { visibility: hidden; }
 .testi__quote {
   margin: 0;
-  max-width: 22em;
-  font-size: max(24px, calc(var(--u) * 56));
-  line-height: 1.16;
+  max-width: 26em;
+  font-size: max(21px, calc(var(--u) * 45));
+  line-height: 1.18;
   letter-spacing: -0.035em;
   font-weight: 500;
   color: var(--fg);
@@ -1546,7 +1546,7 @@ body.is-reel .pg-head__title { font-size: max(36px, calc(var(--u) * 84)); }
   .testi__count { font-size: 13px; margin-right: 4px; }
   .testi__arrow { width: 40px; height: 40px; }
   .testi__arrow svg { width: 17px; height: 17px; }
-  .testi__quote { font-size: calc(var(--u) * 23); max-width: none; line-height: 1.2; }
+  .testi__quote { font-size: calc(var(--u) * 19.5); max-width: none; line-height: 1.24; }
   .testi__author { gap: 12px; margin-top: 22px; }
   .testi__avatar { width: 38px; height: 38px; font-size: 11px; }
   .testi__name { font-size: 15px; }
