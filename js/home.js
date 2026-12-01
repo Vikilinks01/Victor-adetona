@@ -220,7 +220,9 @@
   const navEntry = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
   const isReload = navEntry ? navEntry.type === 'reload' : (performance.navigation && performance.navigation.type === 1);
   const oncePerSession = !!(window.SITE && window.SITE.loaderOncePerSession);
-  const showLoader = !!loader && !APP.reduceMotion && (!oncePerSession || isReload || !store.get('va-loader-seen'));
+  // Coming in for a section (e.g. "Contact me" → /#contact) skips the intro and goes straight there.
+  const toSection = !!location.hash && location.hash.length > 1;
+  const showLoader = !!loader && !APP.reduceMotion && !toSection && (!oncePerSession || isReload || !store.get('va-loader-seen'));
 
   const settle = (p, ms) => Promise.race([Promise.resolve(p).catch(() => {}), new Promise((r) => setTimeout(r, ms))]);
   const decoded = (img) => (img.decode ? img.decode() : Promise.resolve()).catch(() => {});
@@ -348,7 +350,8 @@
         if (loader) loader.remove();
         document.body.classList.remove('is-loading');
         fieldReady.then(() => { if (field) gsap.fromTo(field, { reveal: 0 }, { reveal: 1, duration: 2, ease: 'power2.out' }); });
-        APP.curtainIn().then(() => { playHeroIntro(false); gsap.delayedCall(1.4, done); });
+        // arriving for a section (e.g. "Contact me" → /#contact): go there right away
+        APP.curtainIn().then(() => { playHeroIntro(false); gsap.delayedCall(location.hash ? 0.15 : 1.4, done); });
       }
     },
     onEnter() {

@@ -44,6 +44,8 @@
         this._enterCbs.forEach((cb) => cb());
         if (opts.onEnter) opts.onEnter();
         ScrollTrigger.refresh();
+        // after jumping straight to a section (e.g. /#contact), reveal what's already on screen now
+        gsap.delayedCall(0.05, () => ScrollTrigger.update());
       };
 
       if (opts.customEntrance) {
@@ -421,6 +423,13 @@
       ScrollTrigger.batch('[data-reveal]', {
         start: 'top 92%', once: true,
         onEnter: (els) => gsap.to(els, { autoAlpha: 1, y: 0, duration: 1.1, ease: EXPO, stagger: 0.08 })
+      });
+      // Arriving already scrolled (e.g. "Contact me" → /#contact jumps straight to the footer):
+      // the batch above never sees those blocks "enter", so reveal what's on screen right away.
+      gsap.delayedCall(0.05, () => {
+        const onScreen = $$('[data-reveal]').filter((el) =>
+          getComputedStyle(el).opacity === '0' && el.getBoundingClientRect().top < window.innerHeight * 0.92);
+        if (onScreen.length) gsap.to(onScreen, { autoAlpha: 1, y: 0, duration: 1.1, ease: EXPO, stagger: 0.08 });
       });
 
       // paragraph lines (case studies, works header)
