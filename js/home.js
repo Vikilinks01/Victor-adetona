@@ -202,7 +202,7 @@
     fieldReady.then(() => {
       if (!field) return;
       ScrollTrigger.create({
-        trigger: '#about', start: 'top 75%',
+        trigger: '#services', start: 'top 75%',   // dots fade out for the text sections (How I Help onwards)
         onEnter: () => field.setOpacity(0),
         onLeaveBack: () => field.setOpacity(1)
       });

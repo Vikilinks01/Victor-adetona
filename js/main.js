@@ -469,6 +469,7 @@
 
       this.buildWorkCards();
       this.buildCareer();
+      this.buildServices();
       this.buildFooter();
       this.buildPanels();
     },
@@ -489,6 +490,22 @@
           scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true }
         });
       });
+    },
+
+    /* "How I Help" rows: the top hairline draws across, then number / title / text slide up */
+    buildServices() {
+      const rows = $$('[data-service]');
+      if (!rows.length) return;
+      rows.forEach((row) => {
+        row.style.setProperty('--line-scale', 0);
+        gsap.set(row.querySelectorAll('.service__num, .service__title, .service__desc, .service__tags li'), { yPercent: 30, autoAlpha: 0 });
+      });
+      const show = (els) => els.forEach((row, i) => {
+        gsap.to(row, { '--line-scale': 1, duration: 1.3, ease: 'expo.inOut', delay: i * 0.08 });
+        gsap.to(row.querySelectorAll('.service__num, .service__title, .service__desc, .service__tags li'),
+          { yPercent: 0, autoAlpha: 1, duration: 1, ease: EXPO, stagger: 0.05, delay: 0.15 + i * 0.08 });
+      });
+      ScrollTrigger.batch(rows, { start: 'top 90%', once: true, onEnter: show, onEnterBack: show });
     },
 
     buildCareer() {

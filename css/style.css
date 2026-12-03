@@ -800,6 +800,114 @@ a:hover > .roll .roll__inner,
 }
 
 /* ==========================================================================
+   How I Help (home): services between Selected Works and Career
+   ========================================================================== */
+.services { padding-bottom: calc(var(--u) * 40); }
+.services__head {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 1fr);
+  align-items: end;
+  gap: 24px calc(var(--u) * 60);
+  margin-bottom: calc(var(--u) * 56);
+}
+.services__intro {
+  max-width: 30em;
+  justify-self: end;
+  font-size: max(15px, calc(var(--u) * 20));
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--muted-2);
+}
+.services__list { list-style: none; margin: 0; padding: 0; }
+/* each service: number | title | description + what's included */
+.service {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--u) * 110) minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 16px calc(var(--u) * 48);
+  padding: calc(var(--u) * 44) 0;
+}
+.service::before {                       /* top hairline, drawn in on scroll */
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: var(--line-soft);
+  transform: scaleX(var(--line-scale, 1));
+  transform-origin: left center;
+}
+.service:last-child::after {             /* closing hairline under the last row */
+  content: "";
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: var(--line-soft);
+  transform: scaleX(var(--line-scale, 1));
+  transform-origin: left center;
+}
+.service__num {
+  padding-top: 0.4em;
+  font-size: max(13px, calc(var(--u) * 16));
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-4);
+  transition: color .5s ease;
+}
+.service__title {
+  font-size: max(20px, calc(var(--u) * 34));
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+  color: var(--fg);
+  transition: transform .7s var(--ease-out);
+}
+.service__desc {
+  font-size: max(14px, calc(var(--u) * 18));
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--muted-2);
+}
+.service__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: max(14px, calc(var(--u) * 20)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.service__tags li {
+  padding: 6px 12px;
+  border: 0.95px solid var(--line);
+  border-radius: 999px;
+  font-size: max(12px, calc(var(--u) * 14));
+  letter-spacing: -0.01em;
+  color: var(--fg);
+  transition: background-color .4s ease, color .4s ease, border-color .4s ease;
+}
+.service:hover .service__num { color: var(--fg); }
+.service:hover .service__title { transform: translateX(calc(var(--u) * 14)); }
+.service:hover .service__tags li { border-color: var(--fg); }
+.services__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  margin-top: calc(var(--u) * 48);
+  font-size: max(16px, calc(var(--u) * 24));
+  letter-spacing: -0.02em;
+  color: var(--muted-2);
+}
+.services__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--fg);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+}
+.services__link svg { width: 1em; height: 1em; transition: transform .5s var(--ease-out); }
+.services__link:hover svg { transform: translateX(6px); }
+
+/* ==========================================================================
    Career (home)
    ========================================================================== */
 /* small bottom padding: the resume card follows right under the career list */
@@ -1571,6 +1679,20 @@ body.is-reel .pg-head__title { font-size: max(36px, calc(var(--u) * 84)); }
   .work-card__lock-icon { width: 42px; height: 42px; min-width: 0; min-height: 0; }
   .work-card__lock-text { font-size: 14px; }
   .work-card__title-lock { width: 13px; height: 13px; min-width: 0; min-height: 0; margin-left: 4px; }
+
+  /* How I Help: stacked rows */
+  .services { padding-bottom: 8px; }
+  .services__head { grid-template-columns: 1fr; gap: 12px; margin-bottom: 22px; }
+  .services__intro { justify-self: start; max-width: none; font-size: 13px; }
+  .service { grid-template-columns: 30px minmax(0, 1fr); gap: 8px 10px; padding: 20px 0; }
+  .service__num { padding-top: 0.25em; font-size: 11px; }
+  .service__title { font-size: 17px; }
+  .service__body { grid-column: 2; }
+  .service__desc { font-size: 12.5px; }
+  .service__tags { margin-top: 12px; gap: 6px; }
+  .service__tags li { padding: 4px 10px; font-size: 11px; }
+  .service:hover .service__title { transform: none; }
+  .services__cta { margin-top: 24px; font-size: 15px; }
 
   /* career */
   .career { padding-top: calc(var(--u) * 50); padding-bottom: 16px; }
