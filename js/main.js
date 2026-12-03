@@ -506,6 +506,58 @@
           { yPercent: 0, autoAlpha: 1, duration: 1, ease: EXPO, stagger: 0.05, delay: 0.15 + i * 0.08 });
       });
       ScrollTrigger.batch(rows, { start: 'top 90%', once: true, onEnter: show, onEnterBack: show });
+      this.buildServiceReels(rows);
+    },
+
+    /* Each service opens on hover (tap on touch screens) to show a strip of designs made for it */
+    buildServiceReels(rows) {
+      const SHOTS = {
+        1: ['Riskoff Cleaning logo mark', 'Handy Helpa logo', 'Dircas identity', 'Guillaume Engineering lockup', 'Monogram pin'],
+        2: ['Riskoff Cleaning visual system', 'Path OS website', 'Handy Helpa app icon', 'Dircas app', 'Path OS merchandise'],
+        3: ['Switch travel campaign', 'Aero flight sale campaign', 'August Meeting event poster', 'Riskoff Cleaning pitch deck', 'International Women’s Day campaign'],
+        4: ['DesignedByJey brand guidelines', 'Stationery and letterhead', 'Handy Helpa billboard', 'Path OS T-shirts', 'Kal packaging']
+      };
+      const canHover = matchMedia('(hover: hover)').matches;
+      rows.forEach((row) => {
+        const reel = row.querySelector('[data-reel]');
+        const n = reel && reel.dataset.reel;
+        if (!SHOTS[n]) return;
+        const ul = document.createElement('ul');
+        ul.className = 'service__shots';
+        ul.innerHTML = SHOTS[n].map((alt, i) =>
+          `<li class="service__shot" style="--i:${i}"><img data-src="assets/services/s${n}-${i + 1}.jpg?v=1" alt="${alt}" width="640" height="640" decoding="async"></li>`).join('');
+        reel.firstElementChild.appendChild(ul);
+        const toggle = document.createElement('span');
+        toggle.className = 'service__toggle';
+        toggle.setAttribute('aria-hidden', 'true');
+        row.appendChild(toggle);
+      });
+      // fetch the thumbnails as the section comes near, so they are ready before the first hover
+      const load = () => $$('.service__shot img[data-src]').forEach((img) => { img.src = img.dataset.src; img.removeAttribute('data-src'); });
+      ScrollTrigger.create({ trigger: '.services', start: 'top 180%', once: true, onEnter: load });
+
+      const open = (row) => rows.forEach((r) => r.classList.toggle('is-open', r === row));
+      let intent, closing;
+      rows.forEach((row) => {
+        row.addEventListener('pointerenter', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          clearTimeout(closing); clearTimeout(intent);
+          intent = setTimeout(() => { load(); open(row); }, 90);   // brief pause so rows don't flick open while scrolling past
+        });
+        row.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') clearTimeout(intent); });
+        row.addEventListener('click', (e) => {
+          if (canHover || e.target.closest('.service__shots')) return;   // touch: tap a row to open / close it
+          load();
+          open(row.classList.contains('is-open') ? null : row);
+          setTimeout(() => ScrollTrigger.refresh(), 850);              // the page below moved; re-measure triggers
+        });
+      });
+      const list = rows[0].parentElement;
+      list.addEventListener('pointerleave', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        clearTimeout(intent);
+        closing = setTimeout(() => open(null), 120);
+      });
     },
 
     buildCareer() {

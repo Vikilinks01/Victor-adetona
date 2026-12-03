@@ -883,9 +883,75 @@ a:hover > .roll .roll__inner,
   color: var(--fg);
   transition: background-color .4s ease, color .4s ease, border-color .4s ease;
 }
-.service:hover .service__num { color: var(--fg); }
-.service:hover .service__title { transform: translateX(calc(var(--u) * 14)); }
-.service:hover .service__tags li { border-color: var(--fg); }
+.service:hover .service__num, .service.is-open .service__num { color: var(--fg); }
+.service:hover .service__title, .service.is-open .service__title { transform: translateX(calc(var(--u) * 14)); }
+.service:hover .service__tags li, .service.is-open .service__tags li { border-color: var(--fg); }
+/* designs for each service: the row opens on hover and a strip of work slides up into it */
+.service__reel {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: -16px;                     /* cancels the row gap while closed */
+  transition: grid-template-rows .8s var(--ease-out);
+}
+.service.is-open .service__reel { grid-template-rows: 1fr; }
+.service__reel-in { min-height: 0; overflow: hidden; }
+.service__shots {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: calc(var(--u) * 14);
+  margin: 0;
+  padding: calc(16px + var(--u) * 30) 0 0;
+  list-style: none;
+}
+.service__shot {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--line-soft);
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path .45s var(--ease-out);
+}
+.service__shot img {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transform: scale(1.25);
+  transition: transform .6s var(--ease-out);
+}
+.service.is-open .service__shot {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1s var(--ease-out) calc(0.12s + var(--i) * 0.07s);
+}
+.service.is-open .service__shot img {
+  transform: scale(1);
+  transition: transform 1.3s var(--ease-out) calc(0.12s + var(--i) * 0.07s);
+}
+.service.is-open .service__shot:hover img { transform: scale(1.07); transition: transform .7s var(--ease-out); }
+.service__toggle { display: none; }
+/* touch screens have no hover: tap a row to open its designs; a small + shows it can open */
+@media (hover: none) {
+  .service { padding-right: 36px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .service__toggle {
+    display: block;
+    position: absolute;
+    top: calc(var(--u) * 44); right: 0;
+    width: 24px; height: 24px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    transition: transform .5s var(--ease-out), border-color .4s ease;
+  }
+  .service__toggle::before, .service__toggle::after {
+    content: "";
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 10px; height: 1px;
+    background: var(--fg);
+    transform: translate(-50%, -50%);
+  }
+  .service__toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .service.is-open .service__toggle { transform: rotate(45deg); border-color: var(--fg); }
+}
 .services__cta {
   display: flex;
   flex-wrap: wrap;
@@ -1654,6 +1720,23 @@ body.is-reel .pg-head__title { font-size: max(36px, calc(var(--u) * 84)); }
   .service__desc { font-size: 12.5px; }
   .service__tags { margin-top: 12px; gap: 6px; }
   .service__tags li { padding: 4px 10px; font-size: 11px; }
+  .service__reel { grid-column: 2; margin-top: -8px; }
+  .service__shots {
+    display: flex;
+    gap: 8px;
+    padding-top: 22px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .service__shots::-webkit-scrollbar { display: none; }
+  .service__shot { flex: 0 0 44%; scroll-snap-align: start; }
+  .service__toggle { top: 18px; }
+  @media (hover: none) {
+    .service { padding-right: 34px; }
+    .service__reel { margin-right: -34px; }   /* the strip runs to the edge, past the + button's gutter */
+  }
   .service:hover .service__title { transform: none; }
   .services__cta { margin-top: 24px; font-size: 15px; }
 
