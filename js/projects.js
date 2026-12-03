@@ -62,7 +62,7 @@ window.PROJECTS = [
       ['Sector', 'Tech, Career Management']
     ],
     blocks: [
-      { type: 'panel', src: 'assets/cases/path-os/01.jpg?v=2', video: 'assets/cases/path-os/01.mp4?v=2', w: 1568, h: 667, alt: 'Path OS logo' },
+      { type: 'panel', src: 'assets/cases/path-os/01.jpg?v=2', video: 'assets/cases/path-os/01.mp4?v=3', w: 1568, h: 667, alt: 'Path OS logo' },
       { type: 'text', label: 'The Story We Tell', body: [
         '<span class="w">Somewhere right now, a young person in Accra or Nairobi or Abuja has just finished a coding course. They can build a to-do app. They understand loops and functions and maybe even a bit of React. They are, by every technical measure, ready." This is the moment Path OS was built for.</span>',
         'Path OS is an AI Powered platform that helps users discover the right tech path through AI mapping, match mentors, courses and communities, build portfolios, offer continuous values post learning through job boards and event. Path OS is a central operating system for career navigation and real progress.'
