@@ -458,15 +458,6 @@
         gsap.set(el, { autoAlpha: 1 });
       });
 
-      // scroll-scrubbed word highlight
-      $$('[data-scrub-words]').forEach((el) => {
-        const split = SplitText.create(el, { type: 'words' });
-        gsap.fromTo(split.words, { opacity: 0.12 }, {
-          opacity: 1, ease: 'none', stagger: 0.05,
-          scrollTrigger: { trigger: el, start: 'top 88%', end: 'bottom 55%', scrub: 0.6 }
-        });
-      });
-
       this.buildWorkCards();
       this.buildCareer();
       this.buildServices();

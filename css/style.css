@@ -538,9 +538,11 @@ a:hover > .roll .roll__inner,
   font-size: max(16px, calc(var(--hu) * 30 / 0.8 * 0.88));
   line-height: 1.5;
   letter-spacing: -0.02em;
-  color: var(--muted);
+  color: #a3a3a3;                        /* fully readable from the start (no scroll fade); ~8:1 on black */
 }
 .hero__intro .hi { color: var(--fg-hi); }
+[data-theme="light"] .hero__intro { color: #2e2e2b; }   /* dark charcoal, ~12:1 on the off-white */
+[data-theme="light"] .hero__intro .hi { color: #0d0d0d; }
 
 /* Logo marquee */
 .marquee {
