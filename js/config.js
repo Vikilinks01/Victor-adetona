@@ -14,5 +14,17 @@ window.SITE = {
   // true skips it when arriving from another page of the site (false = always play it)
   loaderOncePerSession: true,
   // Custom animated cursor — off for now (normal system cursor). Set true to turn it back on.
-  customCursor: false
+  customCursor: false,
+
+  // Measurable results shown under each project on the home and Works pages.
+  // Add up to 2 real figures per project as ['figure', 'what it measures'].
+  // A project with an empty list shows no results line.
+  // Example:  riskoff: [['+40%', 'more enquiries in 3 months'], ['2×', 'repeat bookings']],
+  results: {
+    'riskoff': [],
+    'path-os': [],
+    'handy-helpa': [],
+    'dircas': [],
+    'designed-by-jey': []
+  }
 };

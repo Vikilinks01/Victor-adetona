@@ -36,6 +36,7 @@
       this.setupLinks();
       this.setupSkipLink();
       this.setupResume();
+      this.setupResults();
       this.prepareReveals();
 
       const enter = () => {
@@ -155,6 +156,21 @@
     },
 
     /* ---------------- Resume download: grey out until the PDF exists ---------------- */
+    /* ---------------- Project results under the work cards (from SITE.results) ---------------- */
+    setupResults() {
+      const data = (window.SITE && window.SITE.results) || {};
+      $$('[data-results]').forEach((ul) => {
+        const rows = (data[ul.dataset.results] || []).filter((r) => r && r[0]).slice(0, 2);
+        if (!rows.length) { ul.remove(); return; }
+        ul.innerHTML = rows.map(([fig, label]) => {
+          const f = document.createElement('b'); f.textContent = fig;
+          const l = document.createElement('span'); l.textContent = label || '';
+          return `<li>${f.outerHTML}${l.outerHTML}</li>`;
+        }).join('');
+        ul.hidden = false;
+      });
+    },
+
     setupResume() {
       $$('[data-resume]').forEach((a) => {
         if (location.protocol === 'file:') return;
@@ -406,7 +422,7 @@
       // card — Riskoff on phones — shows fully before the page has made its entrance.
       $$('[data-work-card]').forEach((card) => {
         gsap.set($('.work-card__media', card), { clipPath: 'inset(100% 0% 0% 0%)' });
-        gsap.set($('.work-card__title', card), { autoAlpha: 0, y: 30 });
+        gsap.set($$('.work-card__title, .work-card__desc, .work-card__results', card), { autoAlpha: 0, y: 30 });
       });
     },
 
@@ -462,12 +478,12 @@
         const media = $('.work-card__media', card);
         const inner = $('.work-card__inner', card);
         const imgs = $$('.work-card__inner img, .work-card__inner video, .work-card__peach', card);
-        const title = $('.work-card__title', card);
+        const title = $$('.work-card__title, .work-card__desc, .work-card__results', card);   // name, then description + results
         gsap.set(inner, { scale: 1.12 });
         const tl = gsap.timeline({ scrollTrigger: { trigger: card, start: 'top 88%', once: true } });
         tl.fromTo(media, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut' })
           .fromTo(imgs, { scale: 1.35 }, { scale: 1, duration: 1.8, ease: EXPO }, 0.15)
-          .fromTo(title, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 1, ease: EXPO }, 0.7);
+          .fromTo(title, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 1, ease: EXPO, stagger: 0.08 }, 0.7);
         gsap.fromTo(inner, { yPercent: -5 }, {
           yPercent: 5, ease: 'none',
           scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true }
