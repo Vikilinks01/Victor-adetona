@@ -1515,77 +1515,40 @@ body.is-reel .pg-head__title { font-size: max(36px, calc(var(--u) * 84)); }
 }
 
 /* ==========================================================================
-   Video player + timeline
+   Video control: a round pause / play button bottom-right,
+   with a progress ring around it that works as the timeline
    ========================================================================== */
 .vplayer {
   position: absolute;
   z-index: 4;
-  left: 0; right: 0; bottom: 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  right: 14px; bottom: 14px;
+  width: 44px; height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
   color: #fff;
-  font-size: 12px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-}
-.vplayer--mini {
-  padding: 22px 14px 10px;
-  background: linear-gradient(to top, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0));
-  pointer-events: none;
-}
-.vplayer--full {
-  padding: 28px 16px 14px;
-  background: linear-gradient(to top, rgba(0, 0, 0, .7), rgba(0, 0, 0, 0));
-  font-size: 13px;
-}
-.vplayer__time { flex: none; min-width: 2.6em; opacity: .9; }
-.vplayer__dur { text-align: right; }
-.vplayer__track {
-  position: relative;
-  flex: 1;
-  height: 3px;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, .22);
-  overflow: visible;
-}
-.vplayer--full .vplayer__track { height: 4px; cursor: pointer; }
-.vplayer--full .vplayer__track::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; bottom: -10px; } /* bigger hit area */
-.vplayer__buffer, .vplayer__fill {
-  position: absolute; inset: 0;
-  border-radius: inherit;
-  transform-origin: left center;
-  transform: scaleX(0);
-}
-.vplayer__buffer { background: rgba(255, 255, 255, .25); }
-.vplayer__fill { background: #fff; }
-.vplayer__knob {
-  position: absolute;
-  top: 50%; left: 0;
-  width: 13px; height: 13px;
-  margin: -6.5px 0 0 -6.5px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 6px rgba(0, 0, 0, .4);
-  transform: scale(.0);
-  transition: transform .25s var(--ease-out);
-}
-.vplayer--full:hover .vplayer__knob,
-.vplayer.is-scrubbing .vplayer__knob,
-.vplayer__track:focus-visible .vplayer__knob { transform: scale(1); }
-.vplayer__btn {
-  flex: none;
-  width: 34px; height: 34px;
-  border-radius: 50%;
-  display: grid; place-items: center;
-  background: rgba(255, 255, 255, .14);
+  background: rgba(0, 0, 0, .38);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  transition: background-color .25s ease, transform .3s var(--ease-out);
+  cursor: pointer;
+  transition: background-color .25s ease, transform .35s var(--ease-out);
 }
-.vplayer__btn:hover { background: rgba(255, 255, 255, .3); transform: scale(1.06); }
-.vplayer__btn svg { width: 16px; height: 16px; }
+.vplayer:hover { background: rgba(0, 0, 0, .55); transform: scale(1.07); }
+.vplayer:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.vplayer__ring {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  transform: rotate(-90deg);        /* the ring starts filling at 12 o'clock */
+  overflow: visible;
+  pointer-events: none;
+}
+.vplayer__ring circle { fill: none; stroke-width: 2.5; }
+.vplayer__ring-track { stroke: rgba(255, 255, 255, .25); }
+.vplayer__ring-fill { stroke: #fff; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.vplayer__icon { position: relative; display: grid; place-items: center; }
+.vplayer__icon svg { width: 16px; height: 16px; }
+.vplayer.is-paused .vplayer__icon svg { transform: translateX(1px); }   /* optically centre the play triangle */
 .case-panel--video { cursor: default; }
 .case-panel--video video { display: block; width: 100%; height: 100%; object-fit: cover; }
 
@@ -1793,6 +1756,8 @@ body.is-reel .pg-head__title { font-size: max(36px, calc(var(--u) * 84)); }
   .reel__title { font-size: 16px; }
   .reel__count { font-size: 13px; }
   .reel__card { border-radius: 10px; }
+  .vplayer { right: 10px; bottom: 10px; width: 36px; height: 36px; }
+  .vplayer__icon svg { width: 13px; height: 13px; }
   .gallery__row { flex-direction: column; gap: 14px; }
   .gallery__row + .gallery__row { margin-top: 14px; }
   .gallery__item { flex: none; width: 100%; border-radius: 10px; }

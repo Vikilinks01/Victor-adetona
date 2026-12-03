@@ -560,95 +560,67 @@
   };
 
   /* ------------------------------------------------------------------
-     Video player with a timeline.
-     APP.mountVideo(video, { interactive })
-       interactive: false → a slim passive timeline (start · progress · end)
-       interactive: true  → play/pause, scrubbable timeline, times, sound toggle
-     Returns { destroy() }.
+     Video control: APP.mountVideo(video, { host }) → { ui, destroy() }
      ------------------------------------------------------------------ */
   const ICONS = {
     play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5Z"/></svg>',
-    pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>',
-    soundOn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
-    soundOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>'
+    pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>'
   };
   const fmt = (s) => {
     if (!isFinite(s) || s < 0) s = 0;
     const m = Math.floor(s / 60), r = Math.floor(s % 60);
     return `${m}:${String(r).padStart(2, '0')}`;
   };
+  /* Every video gets the same small control: one round pause / play button in the
+     bottom-right corner, with a thin ring around it that fills as the video plays
+     (the ring is the timeline). No bar, no times, no sound button. */
   APP.mountVideo = function (video, opts = {}) {
-    const interactive = !!opts.interactive;
     const host = opts.host || video.parentElement;
-    const ui = document.createElement('div');
-    ui.className = 'vplayer' + (interactive ? ' vplayer--full' : ' vplayer--mini');
+    // inside a clickable tile (e.g. an Archive piece) a real <button> can't be nested,
+    // so the control there is a plain element that still pauses / plays on click
+    const nested = !!host.closest('button, a');
+    const ui = document.createElement(nested ? 'span' : 'button');
+    ui.className = 'vplayer';
+    if (nested) ui.setAttribute('aria-hidden', 'true'); else ui.type = 'button';
     ui.innerHTML = `
-      ${interactive ? `<button class="vplayer__btn vplayer__play" type="button" aria-label="Pause">${ICONS.pause}</button>` : ''}
-      <span class="vplayer__time vplayer__cur">0:00</span>
-      <div class="vplayer__track" ${interactive ? 'role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100"' : 'aria-hidden="true"'}>
-        <div class="vplayer__buffer"></div><div class="vplayer__fill"></div>${interactive ? '<div class="vplayer__knob"></div>' : ''}
-      </div>
-      <span class="vplayer__time vplayer__dur">0:00</span>
-      ${interactive ? `<button class="vplayer__btn vplayer__mute" type="button" aria-label="Sound">${ICONS.soundOff}</button>` : ''}`;
+      <svg class="vplayer__ring" viewBox="0 0 44 44" aria-hidden="true">
+        <circle class="vplayer__ring-track" cx="22" cy="22" r="20.5"/>
+        <circle class="vplayer__ring-fill" cx="22" cy="22" r="20.5" pathLength="1"/>
+      </svg>
+      <span class="vplayer__icon" aria-hidden="true">${ICONS.pause}</span>`;
     host.appendChild(ui);
-    const cur = ui.querySelector('.vplayer__cur'), dur = ui.querySelector('.vplayer__dur');
-    const track = ui.querySelector('.vplayer__track'), fill = ui.querySelector('.vplayer__fill');
-    const knob = ui.querySelector('.vplayer__knob'), buffer = ui.querySelector('.vplayer__buffer');
-    const playBtn = ui.querySelector('.vplayer__play'), muteBtn = ui.querySelector('.vplayer__mute');
-    let raf = 0, alive = true, dragging = false;
+    const ring = ui.querySelector('.vplayer__ring-fill');
+    const icon = ui.querySelector('.vplayer__icon');
+    let raf = 0, alive = true;
 
     const render = () => {
       const d = video.duration || 0, t = video.currentTime || 0;
       const p = d ? Math.min(1, t / d) : 0;
-      fill.style.transform = `scaleX(${p})`;
-      if (knob) knob.style.left = (p * 100) + '%';
-      cur.textContent = fmt(t);
-      dur.textContent = fmt(d);
-      if (video.buffered && video.buffered.length && d) buffer.style.transform = `scaleX(${video.buffered.end(video.buffered.length - 1) / d})`;
-      if (interactive) {
-        track.setAttribute('aria-valuenow', String(Math.round(p * 100)));
-        track.setAttribute('aria-valuetext', `${fmt(t)} of ${fmt(d)}`);
-      }
+      ring.style.strokeDashoffset = String(1 - p);
+      if (!nested) ui.setAttribute('aria-valuetext', `${fmt(t)} of ${fmt(d)}`);
     };
     const loop = () => { if (!alive) return; render(); raf = requestAnimationFrame(loop); };
     loop();
-    const syncButtons = () => {
-      if (playBtn) { playBtn.innerHTML = video.paused ? ICONS.play : ICONS.pause; playBtn.setAttribute('aria-label', video.paused ? 'Play' : 'Pause'); }
-      if (muteBtn) { muteBtn.innerHTML = video.muted ? ICONS.soundOff : ICONS.soundOn; muteBtn.setAttribute('aria-label', video.muted ? 'Turn sound on' : 'Mute'); }
+    const sync = () => {
+      icon.innerHTML = video.paused ? ICONS.play : ICONS.pause;
+      ui.classList.toggle('is-paused', video.paused);
+      if (!nested) ui.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
     };
-    video.addEventListener('play', syncButtons);
-    video.addEventListener('pause', syncButtons);
-    video.addEventListener('volumechange', syncButtons);
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
     video.addEventListener('loadedmetadata', render);
-    // no video file (yet)? fall back to the poster and hide the timeline
+    // no video file (yet)? fall back to the poster and hide the control
     const onErr = () => { ui.style.display = 'none'; };
     video.addEventListener('error', onErr);
     if (video.error) onErr();
-    syncButtons();
+    sync();
 
-    if (interactive) {
-      const stop = (e) => e.stopPropagation();
-      ui.addEventListener('click', stop);
-      ui.addEventListener('pointerdown', stop);
-      playBtn.addEventListener('click', () => { video.paused ? video.play() : video.pause(); });
-      muteBtn.addEventListener('click', () => { video.muted = !video.muted; if (!video.muted && video.paused) video.play(); });
-      const seekTo = (clientX) => {
-        const r = track.getBoundingClientRect();
-        const p = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
-        if (video.duration) video.currentTime = p * video.duration;
-        render();
-      };
-      track.addEventListener('pointerdown', (e) => { dragging = true; track.setPointerCapture(e.pointerId); seekTo(e.clientX); ui.classList.add('is-scrubbing'); });
-      track.addEventListener('pointermove', (e) => { if (dragging) seekTo(e.clientX); });
-      const end = () => { dragging = false; ui.classList.remove('is-scrubbing'); };
-      track.addEventListener('pointerup', end);
-      track.addEventListener('pointercancel', end);
-      track.addEventListener('keydown', (e) => {
-        if (!video.duration) return;
-        if (e.key === 'ArrowRight') { video.currentTime = Math.min(video.duration, video.currentTime + 1); e.preventDefault(); }
-        if (e.key === 'ArrowLeft') { video.currentTime = Math.max(0, video.currentTime - 1); e.preventDefault(); }
-      });
-    }
+    const toggle = () => {
+      if (video.paused) { delete video.dataset.userPaused; const pr = video.play(); if (pr && pr.catch) pr.catch(() => {}); }
+      else { video.dataset.userPaused = '1'; video.pause(); }   // stays paused, even when scrolled back into view
+    };
+    ui.addEventListener('pointerdown', (e) => e.stopPropagation());
+    ui.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); toggle(); });
 
     return { ui, destroy() { alive = false; cancelAnimationFrame(raf); ui.remove(); } };
   };
@@ -661,7 +633,7 @@
     if (reduceMotion) { video.preload = 'metadata'; return null; }
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
-        if (en.isIntersecting) { const p = video.play(); if (p && p.catch) p.catch(() => {}); }
+        if (en.isIntersecting) { if (video.dataset.userPaused) return; const p = video.play(); if (p && p.catch) p.catch(() => {}); }
         else video.pause();
       });
     }, { threshold: 0.15 });
