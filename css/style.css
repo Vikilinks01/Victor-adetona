@@ -778,6 +778,7 @@ a:hover > .roll .roll__inner,
   font-size: max(15px, calc(var(--u) * 28));
   letter-spacing: -0.02em;
   font-weight: 500;
+  color: #fff;                           /* always white: it sits on the dark overlay in both themes */
   transform: translateY(16px);
   opacity: 0;
   transition: transform .7s var(--ease-out) .05s, opacity .5s ease .05s;
