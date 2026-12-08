@@ -49,7 +49,7 @@ window.PROJECTS = [
       ] }
     ],
     prev: { title: 'Hybrid Frontier', href: 'works.html' },
-    next: { title: 'Path OS', href: 'project.html?p=path-os' }
+    next: { title: 'Path OS', href: 'work/path-os' }
   },
 
   {
@@ -83,8 +83,8 @@ window.PROJECTS = [
         'Path OS uses AI career mapping to help a user figure out where they actually fit in tech, based on their interests, skills, and goals replacing guesswork with a guided starting point. It integrates with the tools learners already use to help them build living portfolios that prove their skills to employers and collaborators.'
       ] }
     ],
-    prev: { title: 'Riskoff Cleaning', href: 'project.html?p=riskoff' },
-    next: { title: 'Handy Helpa', href: 'project.html?p=handy-helpa' }
+    prev: { title: 'Riskoff Cleaning', href: 'work/riskoff' },
+    next: { title: 'Handy Helpa', href: 'work/handy-helpa' }
   },
 
   {
@@ -119,8 +119,8 @@ window.PROJECTS = [
         'Handy Helpa is building Africa’s most trusted network of skilled workers, a system where talent is valued, clients feel safe, and every job strengthens a community. We connect people who need quality work with professionals who are ready to deliver. Simple, secure, and dependable, Handy Helpa empowers everyone to get things done with confidence.'
       ] }
     ],
-    prev: { title: 'Path OS', href: 'project.html?p=path-os' },
-    next: { title: 'Dircas', href: 'project.html?p=dircas' }
+    prev: { title: 'Path OS', href: 'work/path-os' },
+    next: { title: 'Dircas', href: 'work/dircas' }
   },
 
   {
@@ -154,8 +154,8 @@ window.PROJECTS = [
         'Dircas creates a platform for everyone seeking help where there isn’t and ensures follow ups and your wellness being number 1 priority.'
       ] }
     ],
-    prev: { title: 'Handy Helpa', href: 'project.html?p=handy-helpa' },
-    next: { title: 'Designed by Jey', href: 'project.html?p=designed-by-jey' }
+    prev: { title: 'Handy Helpa', href: 'work/handy-helpa' },
+    next: { title: 'Designed by Jey', href: 'work/designed-by-jey' }
   },
 
   {
@@ -190,7 +190,7 @@ window.PROJECTS = [
         '<span class="w">The word “JEY” is intentionally made more prominent, serving as the anchor of the identity. It stands as a signature that is bold, personal, and creative, symbolizing the visionary mind behind every project. This visual hierarchy reinforces JEY as both the creative force and the brand name clients remember.</span>'
       ] }
     ],
-    prev: { title: 'Dircas', href: 'project.html?p=dircas' },
+    prev: { title: 'Dircas', href: 'work/dircas' },
     next: { title: 'Hybrid Frontier', href: 'works.html' }
   }
 ];

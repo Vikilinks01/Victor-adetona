@@ -2,6 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "victor-adetona.vercel.app" }], "destination": "https://victoradetona.com/:path*", "permanent": true },
+    { "source": "/:path*", "has": [{ "type": "host", "value": "www.victoradetona.com" }], "destination": "https://victoradetona.com/:path*", "permanent": true },
+    { "source": "/project.html", "has": [{ "type": "query", "key": "p", "value": "(?<slug>[a-z0-9-]+)" }], "destination": "/work/:slug", "permanent": true },
+    { "source": "/project", "has": [{ "type": "query", "key": "p", "value": "(?<slug>[a-z0-9-]+)" }], "destination": "/work/:slug", "permanent": true },
     { "source": "/gallery", "destination": "/archive", "permanent": true },
     { "source": "/gallery.html", "destination": "/archive", "permanent": true },
     { "source": "/playground", "destination": "/archive", "permanent": true },

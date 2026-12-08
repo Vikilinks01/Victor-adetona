@@ -2,15 +2,13 @@
    Case-study page — renders window.PROJECTS[slug] into the template
    ========================================================================== */
 (function () {
-  const params = new URLSearchParams(location.search);
-  const slug = params.get('p');
+  // Real pages (work/<slug>.html) carry their slug and their own title / description in the HTML;
+  // the old project.html?p=<slug> address still works as a fallback.
+  const baked = document.body.dataset.slug;
+  const slug = baked || new URLSearchParams(location.search).get('p');
   const project = (window.PROJECTS || []).find((p) => p.slug === slug);
-  if (!project) { location.replace('works.html'); return; }
-
-  document.title = `${project.title} — Victor Adetona`;
-  const desc = `${project.title} — ${project.meta[0][1]} case study by Victor Adetona, brand designer.`;
-  document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]').forEach((m) => m.setAttribute('content', desc));
-  document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach((m) => m.setAttribute('content', document.title));
+  if (!project) { location.replace('/works'); return; }
+  if (!baked) { location.replace(`/work/${slug}`); return; }   // send old links to the real page
   const main = document.querySelector('[data-case]');
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const arrow = '<svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M22.45 14.217a1.25 1.25 0 0 1 1.767-1.767l6.666 6.667a1.25 1.25 0 0 1 0 1.766l-6.666 6.667a1.25 1.25 0 1 1-1.767-1.767l4.533-4.533H10.833a1.25 1.25 0 1 1 0-2.5h16.15L22.45 14.217Z"/></svg>';
