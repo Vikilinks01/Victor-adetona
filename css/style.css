@@ -1753,6 +1753,8 @@ body.is-reel .pg-head__title { font-size: max(36px, calc(var(--u) * 84)); }
   .resume-strip__file { width: 28px; height: 34px; font-size: 7px; padding-bottom: 4px; border-radius: 4px 9px 4px 4px; }
   .resume-strip__title, .hire-card__title { font-size: 15px; }
   .resume-strip__meta, .hire-card__meta { font-size: 11px; margin-top: 2px; white-space: nowrap; }
+  .hire-card__sep { display: none; }
+  .hire-card__loc { display: block; }
   .resume-strip__btn { padding: 0 14px; font-size: 13px; gap: 6px; }
   .resume-strip__btn svg { width: 14px; height: 14px; }
   /* testimonials */
